@@ -11,7 +11,7 @@ authors:
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
 date-released: "2026-12-11"
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
 repository-code: "https://github.com/zxcipo753/lieb-alternating-group-explicit-finiteness"
 keywords:

@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-11",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "license": "cc-by-4.0",
   "creators": [
@@ -28,7 +28,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/lieb-alternating-group-explicit-finiteness/releases/tag/v1.0.0",
+      "identifier": "https://github.com/zxcipo753/lieb-alternating-group-explicit-finiteness/releases/tag/v1.1.0",
       "relation": "issupplementto",
       "scheme": "url"
     }

@@ -16,7 +16,7 @@ This repository contains the manuscript (`main.pdf`, `main.tex`) and a self-cont
 
 ## Repository Contents
 
-- `main.pdf` — compiled manuscript (19 pages).
+- `main.pdf` — compiled manuscript (37 pages).
 - `main.tex` — LaTeX source (compiles cleanly with `tectonic main.tex` with zero warnings and zero overfull/underfull boxes).
 - `verify_all.py` — master pure-stdlib Python 3 verification runner dispatching all six certificate modules in `scripts/`:
   - `scripts/certify_split_threshold_2_5120.py` — exact-rational certification of Theorem 1.1 ($N_{\mathrm{split}} = 2^{5120}$, Taylor brackets for $\log 2$, increasing-numerator enclosures at $L_{\mathrm{hi}} = 2^{12}$, decreasing-in-$L$ normalized bounds at $L = 1$, $L^\beta/n^\gamma$ derivative certificates, and exact complex PSD tests).
