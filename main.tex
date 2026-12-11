@@ -3,7 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage{array,booktabs,enumitem}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 
@@ -11,9 +11,10 @@
   pdftitle={Explicit Finite-Order Reduction of Lieb's Permanental Dominance Conjecture for All Alternating-Group Characters},
   pdfauthor={Peiwei Wu and Qian Peng}
 }
-\emergencystretch=1.5em
+\setlength{\emergencystretch}{2em}
 \raggedbottom
 \allowdisplaybreaks[2]
+\numberwithin{equation}{section}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -49,964 +50,1042 @@
 \maketitle
 
 \begin{abstract}
-Lieb's permanental dominance conjecture asks whether the permanent of a complex Hermitian positive semidefinite matrix bounds every normalized generalized matrix function associated with a subgroup of the symmetric group. We prove the inequality for every irreducible character of the alternating group \(A_n\) when \(n\ge 2^{5120}\), without a determinant or rank hypothesis. The additional term for a split character is supported on a single cycle type. An entropy estimate controls this term, but absorbing it requires a permanent deficit that remains positive at singular matrices. We obtain such a deficit by separating two cases: a Gaussian relative-entropy inequality pays for first-column extraction when the permanent is large, and a quantitative comparison with a symmetric Thoma parameter supplies the deficit otherwise.
+For every correlation matrix \(A\) of order \(n\ge16{,}810{,}000\), the permanent exceeds each nontrivial normalized ordinary immanant by at least
+\(\per(A)\|A-I\|_F^2/(8n^7)\). This estimate holds at singular matrices. We combine it with a spectral bound for self-conjugate diagrams to prove Lieb's permanental dominance conjecture for every irreducible character of \(A_n\) at every \(n\ge10^{11}\), on the full complex Hermitian positive semidefinite cone. At the other end of the range, we establish dominance through \(A_{20}\) and for both constituents of \((5^5)\) at \(A_{25}\). The remaining orders therefore lie in \(21\le n<10^{11}\).
 
-At small orders we prove dominance through \(A_{15}\), for four of the five split shapes at \(A_{16}\), and for two of the five at \(A_{17}\). Thus the remaining orders lie in the explicit finite interval \(16\le n<2^{5120}\). We also prove all-order dominance for even double hooks, a sufficient outer-hook peeling criterion for every closed inner shape, and split inequalities arising from Gram contractions on the Young lattice. A family of connected singular Gram matrices shows why cancellation on the exceptional cycle class cannot in general be replaced by a sum of moduli.
+A two-slot Gram contraction gives a diamond inequality on the Young lattice and an explicit formula for every square diagram. We also prove dominance for \((d^d)^\pm\) at rank at most \(d\), for even double hooks at all orders, and after sufficiently long outer-hook additions to a closed core. A family of singular Gram matrices shows that taking termwise moduli on the exceptional class can lose more than the entire permanent.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-Let \(H\le S_n\), let \(\chi\) be an irreducible complex character of \(H\), and write \(f^\chi=\chi(e)\). For \(A\in\CC^{n\times n}\) set
+For a subgroup \(H\le S_n\) and an irreducible complex character \(\chi\) of \(H\), put
 \[
  A[\sigma]=\prod_{i=1}^n A_{i,\sigma(i)},\qquad
- d_\chi^H(A)=\frac{1}{f^\chi}\sum_{\sigma\in H}\chi(\sigma)A[\sigma].
+ d_\chi^H(A)=\frac{1}{\chi(e)}\sum_{\sigma\in H}\chi(\sigma)A[\sigma].
 \]
-On complex Hermitian positive semidefinite matrices these functions are real and nonnegative. Schur's inequality~\cite{Schur1918} gives \(\det A\le d_\chi^H(A)\); Lieb's conjecture~\cite{Lieb1966} is the companion inequality
-\begin{equation}\label{eq:lieb}
- d_\chi^H(A)\le \per A .
-\end{equation}
-For background on the conjecture and on immanant inequalities, see
-\cite{MarcusNewman1962,JamesLiebeck1987,Heyfron1988,Heyfron1991,Pate1992,Pate1999,Wanless2022}.
+On complex Hermitian positive semidefinite matrices, Schur's inequality gives
+\(\det A\le d_\chi^H(A)\). Lieb's permanental dominance conjecture asks for the upper bound \(d_\chi^H(A)\le\per A\). For the character of \(S_n\) indexed by \(\lambda\vdash n\), write \(I_\lambda=d_{\chi^\lambda}^{S_n}\) and \(f^\lambda=\chi^\lambda(e)\). Thus \(I_{(n)}=\per\). Classical comparisons among these functions are developed in
+\cite{Schur1918,MarcusNewman1962,Lieb1966,JamesLiebeck1987,Heyfron1988,Heyfron1991,Pate1992,Pate1999,Wanless2022}.
 
-Write \(I_\lambda=d_{\chi^\lambda}^{S_n}\) for the ordinary normalized immanant indexed by \(\lambda\vdash n\), and \(f^\lambda=\chi^\lambda(e)\). At \(n\ge2\), the restrictions to \(A_n\) of the two characters indexed by distinct transposed diagrams \(\lambda,\lambda'\) give the same irreducible character. Its normalized matrix function is \((I_\lambda+I_{\lambda'})/2\), since \(\chi^{\lambda'}=\sgn\,\chi^\lambda\). A self-conjugate diagram \(\lambda=\lambda'\), on the other hand, gives two irreducibles, interchanged by odd conjugation, of degree \(f^\lambda/2\). Write
-\begin{equation}\label{eq:split-decomp}
- Y_\pm(\lambda;A)=I_{\lambda^\pm}(A)=I_\lambda(A)\pm\Delta_\lambda(A).
-\end{equation}
-Their positivity gives \(|\Delta_\lambda(A)|\le I_\lambda(A)\) on the positive semidefinite cone. The sharper fact that \(\Delta_\lambda\) is supported on just the cycle type of the principal hooks will be proved in Section~\ref{sec:prelim}. We use split notation only when there is an actual split; \(A_1\) has just the trivial character.
-
-For ordinary immanants, dominance is known through order \(15\) by~\cite{Li2026}, and through order \(211\) and from order \(10^{132}\) onwards by~\cite{Kunisky2026}. Our large-order input is the ordinary dominance theorem of~\cite{WuPeng2026SeventeenMillion}: for every \(s\ge 16{,}810{,}000\), every \(\rho\vdash s\), and every complex Hermitian positive semidefinite \(B\) of order \(s\), one has \(I_\rho(B)\le\per B\). That work also treats split single hooks at all orders. Dominance for all subgroups through order seven is proved in~\cite{PengWu2026Primitive}. The asymptotic alternating-group theorem of~\cite{PengWu2026Split} does not give a numerical threshold for all split shapes. It is this last threshold, rather than the transfer for non-split characters, that is the large-order problem here.
-
-\subsection{The finite-order reduction}
-
-A zero diagonal entry of a positive semidefinite matrix forces its entire row and column to vanish. Otherwise write \(A=D^{1/2}CD^{1/2}\), with \(D=\diag(A_{ii})\); then \(C\) is a correlation matrix and \(A[\sigma]=(\det D)C[\sigma]\) for every \(\sigma\). We may therefore work with correlation matrices. For such a matrix we use the notation
+The distinction between ordinary and alternating-group characters matters at a self-conjugate diagram. For \(n\ge2\) and \(\lambda\ne\lambda'\), restriction to \(A_n\) gives the same irreducible character for \(\lambda\) and \(\lambda'\). Its normalized matrix function is \((I_\lambda+I_{\lambda'})/2\). For \(\lambda=\lambda'\), restriction gives two characters of degree \(f^\lambda/2\). Write their functions as
 \[
- E=A-I,\qquad Q=\|E\|_F,\qquad P=\per A,\qquad
- P(t)=\per(I+tE),\qquad P_S=\per A[S],
+ Y_\pm(\lambda;A)=I_{\lambda^\pm}(A)
+                 =I_\lambda(A)\pm\Delta_\lambda(A).
 \]
-where \(A[S]\), also denoted \(A_S\), is the principal submatrix on \(S\). Empty permanents and determinants are one. All logarithms are natural.
+Consequently the required inequality at a split pair is
+\(\per A-I_\lambda(A)\ge|\Delta_\lambda(A)|\). Even a small upper bound for the right-hand side calls for a quantitative ordinary inequality at the \emph{same} matrix.
 
-\begin{theorem}[Explicit large-order threshold]\label{thm:explicit-threshold}
-Let \(N_{\mathrm{split}}=2^{5120}\). For every \(n\ge N_{\mathrm{split}}\), every complex Hermitian positive semidefinite matrix \(A\) of order \(n\), and every irreducible character \(\psi\) of \(A_n\),
+An ordinary dominance theorem is available through order \(15\) in \cite{Li2026}, through order \(211\) in \cite{Kunisky2026}, and at every order from \(16{,}810{,}000\) in \cite{WuPeng2026SeventeenMillion}. For subgroups, \cite{PengWu2026Primitive} treats all groups through order seven, and \cite{PengWu2026Split} proves eventual dominance for the alternating groups. Our first result supplies a uniform remainder in the large-order ordinary theorem. For a correlation matrix we use
+\[
+ A=I+E,\qquad Q=\|E\|_F,\qquad P=\per A,\qquad n_1=16{,}810{,}000.
+\]
+
+\begin{theorem}[Ordinary deficit]\label{thm:deficit}
+For \(n\ge n_1\), every complex Hermitian positive semidefinite correlation matrix \(A=I+E\), and every \(\lambda\vdash n\) other than \((n)\),
+\begin{equation}\label{eq:deficit}
+ P-I_\lambda(A)\ \ge\ \frac{P Q^2}{8n^7}.
+\end{equation}
+At these same orders, if \(Q\le n^{1/8}\), then both constituents of every split pair satisfy \(Y_\pm(\lambda;A)\le P\), including when \(\det A=0\).
+\end{theorem}
+
+The Frobenius condition in the last assertion leaves out matrices even at rather large orders. A second estimate exploits the equality of the row and column lengths of a self-conjugate diagram. It controls the split correction after a diagonal scaling whose cost is absorbed by the permanent.
+
+\begin{theorem}[Explicit alternating-group threshold]\label{thm:explicit-threshold}
+Set \(N_{\mathrm{split}}=10^{11}\). For every \(n\ge N_{\mathrm{split}}\), every complex Hermitian positive semidefinite matrix \(A\) of order \(n\), and every irreducible character \(\psi\) of \(A_n\),
 \[
  d_\psi^{A_n}(A)\le\per A .
 \]
 \end{theorem}
 
 \begin{theorem}[Small orders]\label{thm:small-orders}
-For \(1\le n\le15\), inequality~\eqref{eq:lieb} holds for every irreducible character of \(A_n\). At order \(16\) it holds for both split constituents of
-\[
- (8,2,1^6),\quad (7,3,2,1^4),\quad (6,4,2,2,1,1),\quad (5,5,2,2,2),
-\]
-leaving only the split pair indexed by \((4^4)\). At order \(17\) it holds, in particular, for both split constituents of \((9,1^8)\) and of \((6,4,3,2,1,1)\). All these assertions hold on the full complex Hermitian positive semidefinite cone.
+Permanental dominance holds for every irreducible character of \(A_n\) for \(1\le n\le20\). It also holds for both constituents of \((5^5)\) at \(A_{25}\). All these assertions hold at every Gram rank.
+
+The classical arguments cover every split shape through order \(15\), four of the five at order \(16\), and two of the five at order \(17\). At orders \(16,17,18,19,20\), respectively, the numbers of further split shapes treated by rational certificates are \(1,3,4,5,6\). Together with \((5^5)\) these give twenty certificates. They use marked-swap and contraction inequalities to produce probability distributions on ordinary diagrams. Their terminal ordinary comparison is Kunisky's Lean~4 kernel-checked dominance theorem for \(n\le63\) \cite{Kunisky2026}.
 \end{theorem}
 
-Thus only orders \(16\le n<2^{5120}\) need still be considered for \(A_n\); for non-split characters the remaining interval is \(212\le n<16{,}810{,}000\). The small-order argument includes \(22\) exact rational decompositions. Among them are certificates for all \(17\) non-hook self-conjugate diagrams of sizes \(8\) through \(15\).
+At \(n=1\) the assertion concerns the trivial character. At orders \(16\) and \(17\) the fractions in Theorem~\ref{thm:small-orders} count diagrams, each with two constituents. Together, Theorems~\ref{thm:explicit-threshold} and \ref{thm:small-orders} confine the orders still requiring a general alternating-group proof to
+\[
+ 21\le n<10^{11}.
+\]
 
-\subsection{Inequalities valid at individual shapes}
+To state the shape-specific conclusions, let \(h(\lambda)=(h_1,\ldots,h_d)\) be the principal hook lengths of a self-conjugate diagram in decreasing order. Here \(d\) is its number of diagonal cells. A cell in row \(i\) and column \(j\) has content \(j-i\). All immanants in the following theorem are evaluated at the same positive semidefinite matrix \(A\) unless indicated otherwise.
 
-For a self-conjugate shape, write \(h(\lambda)=(h_1,\ldots,h_d)\) for its decreasing list of principal hook lengths; \(d\) is the number of diagonal cells. The content of a cell is its column index minus its row index. The notation \(\alpha\nearrow\nu\) means that \(\nu\) is obtained from \(\alpha\) by adding one cell.
+\begin{theorem}[Contractions and families]\label{thm:families}
+The following assertions hold.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every \(k\ge2\), both constituents of the even double hook
+\(\lambda=(k,2,1^{k-2})\vdash2k\) satisfy \(Y_\pm(\lambda;A)\le\per A\).
 
-\begin{theorem}[Families, contractions, and a modulus obstruction]\label{thm:families}
-Let \(A\) be complex Hermitian positive semidefinite, of the order of the diagram under consideration.
-\begin{enumerate}[label=(\alph*)]
-\item For every \(k\ge2\) and \(\lambda=(k,2,1^{k-2})\vdash 2k\), one has \(I_{\lambda^\pm}(A)\le\per A\).
-
-\item The following contraction inequalities hold.
-\begin{enumerate}[label=(\roman*)]
-\item Suppose that \(\lambda=\lambda'\) has a removable diagonal cell. Delete it to form \(\alpha\), and let \(c>0\) be the content of a removable cell of \(\alpha\). Then
+\item Suppose that deleting a diagonal corner of \(\lambda=\lambda'\) gives \(\alpha\), and that \(c>0\) is the content of a removable cell of \(\alpha\). The one-slot contraction gives
 \begin{equation}\label{eq:one-contraction}
  Y_\pm(\lambda;A)\le
  \sum_{\substack{\nu=\alpha+\square_b\\ b\ne0}}
  \frac{c f^\nu}{(b-c)f^\lambda}\,I_\nu(A),
 \end{equation}
-where \(b\) is the content added. In particular, for \(d\ge2\), \(\nu_+=(d+1,d^{d-2},d-1)\), and \(\nu_-=\nu_+'\),
-\begin{equation}\label{eq:squares-bound}
- Y_\pm((d^d);A)\le \frac{d+1}{2}I_{\nu_+}(A)-\frac{d-1}{2}I_{\nu_-}(A).
-\end{equation}
-\item Suppose that \(x,x^t\) are removable transposed cells of \(\lambda=\lambda'\), with contents \(c,-c\), \(c>0\). Put \(\beta=\lambda-\{x,x^t\}\), \(\alpha=\beta+x\), \(\bar\alpha=\beta+x^t\), and \(r=\sqrt{1-1/(4c^2)}\). For \(t\in\RR\),
-\begin{equation}\label{eq:diamond}
-\begin{split}
- \frac{1-t^2}{2c} I_\lambda(A)+2|t|r|\Delta_\lambda(A)|
- &\le \sum_{\substack{\alpha\nearrow\nu\\\nu\ne\lambda}}
-       \frac{f^\nu I_\nu(A)}{f^\lambda(b_\alpha-c)}
-   +t^2\sum_{\substack{\bar\alpha\nearrow\nu\\\nu\ne\lambda}}
-       \frac{f^\nu I_\nu(A)}{f^\lambda(b_{\bar\alpha}+c)} .
-\end{split}
-\end{equation}
-Here \(b_\alpha,b_{\bar\alpha}\) denote the respective added contents.
-\end{enumerate}
+where \(b\) is the added content. For two slots the corresponding Gram contraction gives the diamond inequality \eqref{eq:two-slot-diamond} for transposed grandparents whenever the two prescribed eigenlines exist.
 
-\item Let \(\theta=\theta'\vdash M\) be nonempty, and suppose both split inequalities hold for \(\theta\) on every positive semidefinite matrix of order \(M\). If \(2a+1>h_1(\theta)\) and \(a+1\ge43M\), then both inequalities hold for the diagram with principal hooks \((2a+1,h(\theta))\). The conclusion includes the one-cell core, for which it follows from (a) without a split hypothesis. In particular the criterion applies to every nonempty self-conjugate core of size at most \(15\), and to a core consisting of a single odd principal hook, by Theorem~\ref{thm:small-orders} and~\cite{WuPeng2026SeventeenMillion}.
+In particular, for \(\lambda=(d^d)\), \(d\ge2\), and
+\(\nu=(d+1,d^{d-2},d-1)\), the one-slot bound is
+\begin{equation}\label{eq:one-slot-square}
+ Y_\pm(\lambda;A)\le \frac{d+1}{2}I_\nu(A)
+                         -\frac{d-1}{2}I_{\nu'}(A).
+\end{equation}
+For \(d\ge3\) put \(L_\eta=I_\eta+I_{\eta'}\) and set
+\[
+ \begin{aligned}
+ X&=(d+2,d^{d-3},(d-1)^2),&
+ Y&=(d^{d-2},(d-1)^2,2),\\
+ Z&=(d+1,d^{d-3},(d-1)^2,1),&
+ a_d&=\frac{d(d^2-1)}{8(2d+1)},\qquad
+ b_d=\frac{d(d^2-1)}{8(2d-1)} .
+ \end{aligned}
+\]
+The two-slot square formula \eqref{eq:square-two-slot} is
+\[
+ |\Delta_{(d^d)}(A)|
+ \le a_d(L_X-L_Z)(A)+b_d(L_Y-L_Z)(A).
+\]
 
-\item On a correlation matrix, let \(W_j(A)\) be the uniform mean of \(\prod_{\{u,v\}\in M}|A_{uv}|^2\) over the \(j\)-edge matchings \(M\) of \(K_n\), with \(W_0=1\). Put \(H=\prod_i h_i\), \(m=(n-d)/2\), and \(C=n!/(f^\lambda\sqrt H)\). For \(0\le s\le m\) and \(0\le b\le\lfloor s/2\rfloor\), both integers,
+\item Both constituents of \((d^d)\) satisfy dominance whenever
+\(\rank A\le d\), for every \(d\ge2\). For \((4^4)\) the conclusion holds through rank six.
+
+\item Let \(\theta=\theta'\vdash M\) be a nonempty core for which both split inequalities hold. Adjoining a principal hook of length \(2a+1>h_1(\theta)\) preserves both inequalities if \(a+1\ge43M\). The one-cell core is included by part \textup{(a)}.
+
+\item For a correlation matrix let \(W_j\) be the uniform mean, over \(j\)-edge matchings, of the product of the matched squared moduli \(|A_{uv}|^2\), with \(W_0=1\). Put \(m=(n-d)/2\) and \(H_\lambda=\prod_i h_i\). For integers \(0\le s\le m\) and \(0\le k\le\lfloor s/2\rfloor\), the commutator estimate gives
 \begin{equation}\label{eq:comm-majorant}
- |\Delta_\lambda(A)|\le C\,4^{-(s-b)}
-        \sum_{j=0}^b(-1)^j\binom bj W_{m-s+b+j}(A).
+ |\Delta_\lambda(A)|
+ \le \frac{n!}{f^\lambda\sqrt{H_\lambda}}\,
+       4^{-(s-k)}\sum_{j=0}^k(-1)^j\binom kj W_{m-s+k+j}.
 \end{equation}
-For general positive semidefinite \(A\) the homogeneous version includes the product of the unmatched diagonal entries in each matching monomial. Conversely, for every odd \(r\ge55\), at \(n=2r+1\) there is a connected singular correlation matrix of rank \(r+1\) for which the sum of the individual term moduli in \(\Delta_{(r+1,1^r)}(A)\) exceeds \(\per A\). This happens even with \(\per A\) below the regular-character cutoff \(2n!/((f^{(r+1,1^r)})^2+2)\).
+For every odd \(r\ge55\), there is a singular correlation matrix of order \(2r+1\) and rank \(r+1\), with connected off-diagonal support, for which the sum of the individual term moduli in \(\Delta_{(r+1,1^r)}(A)\) exceeds \(\per A\). The example satisfies
+\[
+ \per A<\frac{2(2r+1)!}{(f^{(r+1,1^r)})^2+2}.
+\]
 \end{enumerate}
 \end{theorem}
 
-\subsection{Plan of the large-order argument}
+Section~\ref{sec:prelim} fixes the split-character orientation and proves the local bounds. Section~\ref{sec:deficit} transfers a permanent loss under deletion to two-row diagrams, then uses peeling and diagonal scaling to reach every ordinary diagram. Section~\ref{sec:threshold-1e11} proves the spectral estimate and the explicit threshold. Section~\ref{sec:two-slot} derives the two-slot contraction, the all-squares formula, the signed hook factorization, and the rank-\(\le d\) square theorem. Section~\ref{sec:small-orders} establishes the finite-order closures through \(A_{20}\) and \((5^5)^\pm\) at \(A_{25}\) via the pure-classical comparison \eqref{eq:finite-payment} and marked Pieri swaps, Section~\ref{sec:families} treats even double hooks, one-slot contractions, outer-hook peeling, and the modulus obstruction, and Section~\ref{sec:verification} describes the exact certificates.
 
-We first pay for a diagonal scaling out of the permanent itself. On the scaled matrix, a Gaussian flag estimate controls the high-degree tail of the split matrix function, while a Gaussian matrix masked to the Young diagram controls its low-degree coefficients. A different argument, extracting the first column with its exact dimension cost, handles large \(Q\). These estimates and a local calculation leave only a range in which \(Q\) and the reciprocal relative width of the diagram are polylogarithmic in \(n\).
+\section{Algebraic, Representation-Theoretic, and Permanent Preliminaries}
+\label{sec:prelim}
 
-In that range the split correction is very small, but smallness alone does not give dominance: one needs slack in the \emph{ordinary} inequality at the same matrix. Section~\ref{sec:explicit-sliver} obtains the slack without a lower bound on \(\det A\). For large \(\log P\) a dilution estimate pays the entire extraction cost. For smaller \(\log P\) we transfer a relative gap from a color model to the finite character by polynomial inversion. Sections~\ref{sec:small-orders} and~\ref{sec:families} give the small-order and shape-specific arguments, and Section~\ref{sec:verification} describes the exact-arithmetic certificates.
+\subsection{Tableaux, strips, and central averages}
 
-\section{Algebraic, Representation-Theoretic, and Permanent Preliminaries}\label{sec:prelim}
-
-\subsection{Tableaux, contents, and strips}
-
-For a normalized central positive definite function \(\varphi\) on \(S_j\), write
+We use English notation for Young diagrams. A standard tableau increases along rows and down columns. In the orthonormal Young basis \((e_T)\) of the representation \(\rho_\gamma\), let \(c_j(T)\) be the content at label \(j\). For \(s_i=(i,i+1)\) and \(a=(c_{i+1}(T)-c_i(T))^{-1}\), Young's orthogonal form is
 \[
- x_\varphi(B)=\sum_{\sigma\in S_j}\varphi(\sigma)B[\sigma].
+ \rho_\gamma(s_i)e_T=a e_T+\sqrt{1-a^2}\,e_{s_iT}.
 \]
-Such functions are precisely the convex mixtures of \(r_\rho=\chi^\rho/f^\rho\). We also write \(x_\rho=I_\rho=x_{r_\rho}\); restriction always means restriction of the \emph{normalized} function.
+A forbidden swap has \(a=1\) in a row and \(a=-1\) in a column, and the second summand is omitted. The Jucys--Murphy element \(\sum_{j<i}(j\,i)\) has eigenvalue \(c_i(T)\). Successive contents determine the tableau because the addable cells of a diagram have distinct contents. Fixing the suffix of a tableau realizes the usual multiplicity-free one-cell branching rule.
 
-Here are the finite representation-theoretic facts we need. On the orthonormal basis \(v_T\) of standard tableaux of shape \(\rho\), denote by \(c_i\) the content of the cell containing \(i\). For \(s_i=(i,i+1)\) put
-\[
- s_i v_T=a v_T+\sqrt{1-a^2}\,v_{s_iT},\qquad
- a=(c_{i+1}-c_i)^{-1}.
-\]
-Consecutive comparable cells are row or column neighbors, with \(a=1\) or \(-1\), respectively; in these cases the second summand is omitted. Incomparable cells have content difference of magnitude at least two. Each matrix squares to the identity, and distant swaps commute.
+We use both strip rules with their multiplicities. A trivial constituent on a skew suffix occurs once if the suffix is a horizontal strip and vanishes otherwise. Indeed an invariant vector has a prescribed positive ratio of coefficients across each allowable adjacent swap. Such swaps connect all linear extensions of the skew cell order. If a column repeats, two vertically adjacent cells can be made consecutive in an extension, forcing a coefficient to vanish. For a horizontal strip, start from one extension and multiply the prescribed ratios over the incomparable pairs whose order is reversed. The ratio for reversing a pair back is its reciprocal, so these coefficients satisfy every adjacent-swap equation. Transposition twists the representation by sign and gives the vertical-strip rule for a sign constituent.
 
-For the braid relation, take three consecutive labels, initially in order \(123\) of their cells. Let \(a,b,c\) be the reciprocal content differences for \(12,23,13\), and \(A_0,B_0,C_0\) the corresponding square roots of one minus their squares. The outside contents cannot be equal: two cells on the same diagonal have at least two intervening cells in the tableau order. In the orders \(123,213,132,312,231,321\), the coefficients of the two sides of the braid are
-\[
-\begin{array}{c|cccccc}
- &123&213&132&312&231&321\\ \hline
- s_i s_{i+1}s_i
- & a^2b+A_0^2c & aA_0(b-c)&aB_0c&aB_0C_0&A_0C_0b&A_0C_0B_0\\
- s_{i+1}s_i s_{i+1}
- & b^2a+B_0^2c & bA_0c&bB_0(a-c)&B_0C_0a&bA_0C_0&B_0C_0A_0 .
-\end{array}
-\]
-They agree because \(ab=(a+b)c\); a path through a forbidden swap has zero coefficient. These relations present \(S_j\): modulo the relations every word belongs to \(S_{j-1}\) times one of the suffixes \(1,s_{j-1},s_{j-1}s_{j-2},\ldots,s_{j-1}\cdots s_1\). Indeed right multiplication extends or shortens a suffix at its end, commutes past it below the end, or passes through it by a braid as a generator with index one smaller. Induction bounds the order of the presented group by \(j!\), and the generators map onto \(S_j\).
+Write \(r_\gamma=\chi^\gamma/f^\gamma\). A normalized central positive definite function on \(S_j\) is a convex combination of the \(r_\gamma\). We write \(x_\varphi(B)=\sum_\sigma\varphi(\sigma)B[\sigma]\), so \(x_{r_\gamma}=I_\gamma\). Restriction and induction of characters below always use the indicated degree normalization.
 
-The Jucys--Murphy elements \(J_i=\sum_{u<i}(u\,i)\) satisfy
-\[
- J_1=0,\qquad J_{i+1}=s_iJ_is_i+s_i,\qquad J_i v_T=c_i v_T .
-\]
-For the last assertion use the recursion: on a swappable two-space the off-diagonal entry is \(\sqrt{1-a^2}(1-a(c_{i+1}-c_i))=0\), and the diagonal entries become \(c_{i+1},c_i\). On a forced swap the same formula reduces to \(c_{i+1}=c_i+a\). Addable cells have distinct contents, so the joint eigenvalues recover the whole tableau successively. The graph of standard tableaux under allowed swaps is connected: in two linear extensions of the cell order, move the next desired cell left across the incomparable cells preceding it. A commuting projection is therefore diagonal and constant. This proves irreducibility, and the disjoint joint spectra distinguish different shapes.
-
-For completeness, if \(U\) adds a cell in all possible ways on the Young lattice and \(D=U^*\), then \(DU-UD=I\). Off the diagonal, the union and intersection pair a common successor with a common predecessor; on the diagonal there is one more addable than removable cell. Consequently
-\(\|U^j\varnothing\|^2=j\|U^{j-1}\varnothing\|^2\), and \(\sum_{\rho\vdash j}(f^\rho)^2=j!\), where \(f^\rho\) counts the tableaux. Thus these representations exhaust the irreducibles. Averaging matrix units between irreducibles gives matrix-coefficient orthogonality (the average intertwines, and on one irreducible the scalar is fixed by its trace). In particular the isotypic projection in any unitary representation \(\pi\) is
-\[
- \Pi_\rho=\frac{f^\rho}{j!}\sum_{\sigma\in S_j}
-             \overline{\chi^\rho(\sigma)}\,\pi(\sigma).
-\]
-
-Restricting on the initial labels fixes the suffix of a tableau. If the initial shape is \(\tau\subset\rho\), the remaining swaps act on the linear extensions of \(\rho/\tau\) by the same orthogonal matrices. A trivial invariant has forced coefficient ratio \((1-a)/\sqrt{1-a^2}\) across every allowed swap, so there is at most one independent invariant. If a column repeats, a vertical cover \(u<v\) can be made consecutive: place the down-set of predecessors of \(v\) other than \(u\) first, then \(u,v\). The swap has eigenvalue \(-1\), forcing a zero coefficient and hence the zero vector. If no column repeats, fix a reference extension and multiply the forced ratios over the incomparable pairs inverted from that extension, using the content difference in the reference order for each pair. Reversing a pair uses the reciprocal ratio. These coefficients satisfy all allowed-swap equations and all forced row equations. This proves the horizontal-strip rule. Transposing the tableau negates contents; multiplying the transposed basis vectors by the parity of their reading permutations reverses the off-diagonal signs. Thus transposition twists by sign and the corresponding sign-invariant rule is the vertical-strip rule.
-
-We record three consequences, including the dimension factors.
-\begin{enumerate}[label=(\roman*)]
-\item Delete the first column of length \(h=\ell(\lambda)\) and left-justify to obtain \(\mu\vdash n-h\). The skew difference \(\lambda/\mu\) has one cell per row. By the sign-strip rule and reciprocity, \([\lambda]\) occurs once in \(\operatorname{Ind}_{S_{n-h}\times S_h}^{S_n}([\mu]\boxtimes\sgn_h)\). Indeed an intertwiner on the identity coset extends to the induced space by translation on each coset. The weight of \(r_\lambda\) in the normalized induced character is \(1/D_\lambda\), where
-\begin{equation}\label{eq:Dlam}
- D_\lambda=\frac{\binom nh f^\mu}{f^\lambda}
- =\prod_{i=1}^h\left(1+\frac{\lambda_i-1}{h-i+1}\right),\qquad
- \log D_\lambda\le\frac{n-h}{h}(1+\log h).
-\end{equation}
-To see the product, set \(l_i=\lambda_i+h-i\). The dimension formula is
-\(f^\lambda=n!\prod_{i<j}(l_i-l_j)/\prod_i l_i!\): the expression is one at the empty padded diagram and satisfies the last-cell recurrence, since
-\[
- \sum_i l_i\prod_{j\ne i}\frac{l_i-1-l_j}{l_i-l_j}=n .
-\]
-Indeed the coefficient of \(1/x\) in \(x\prod_i(x-1-l_i)/\prod_i(x-l_i)\) is \(-\sum l_i+\binom h2=-n\), and its residues are the negatives of the displayed summands. Invalid decrements contribute zero. Subtracting one from every \(l_i\) now gives \(D_\lambda=\prod_i l_i/h!\). Finally,
-\[
- \log D_\lambda\le\sum_{i=1}^h\frac{\lambda_i-1}{h-i+1}
- \le\frac{n-h}{h}\sum_{i=1}^h\frac1i ;
-\]
-the two sequences in the middle sum are oppositely sorted.
-\item The multiplicity \(s_\nu(1^r)\) of \([\nu]\) in \((\CC^r)^{\otimes j}\) is zero for \(\ell(\nu)>r\), and otherwise satisfies
-\begin{equation}\label{eq:weyl-mult}
- s_\nu(1^r)\le\prod_{a=1}^r\binom{\nu_a+r-a}{r-a}.
-\end{equation}
-Indeed word orbits are coset representations for the stabilizers of the letter counts. Iterating the horizontal-strip rule counts fillings by \(1,\ldots,r\) with weak rows and strict columns, one strip for each letter. Row \(a\) uses only \(a,\ldots,r\); counting its weak sequences independently proves the bound, with zero row lengths allowed.
-\item Since \(\sum_{u<v}(u\,v)=\sum_i J_i\), at size \(s\ge2\)
-\begin{equation}\label{eq:transp-bound}
- r_\rho((12))=\binom{s}{2}^{-1}\sum_{\square\in\rho}c(\square)
- \le \frac{\rho_1-1}{s-1}.
-\end{equation}
-Indeed the content sum is at most \(\sum_i\binom{\rho_i}{2}\le s(\rho_1-1)/2\).
-\end{enumerate}
-
-We will also use a central form of the Young symmetrizer. On a labeled diagram let \(a\) be the row-group sum and \(b_c\) the signed column-group sum. Then the coefficient at \(\pi\) in the conjugation average of \(b_c a\), or of \(a b_c\), is \(r_\lambda(\pi)\). To verify the normalization, \(a\CC[S_n]b_c\) has dimension one: a double intersection of a row with a moved column kills \(a\sigma b_c\) by a transposition; without a double intersection the longest row meets every nonempty column, then the next row meets every column with capacity left, and so on. This is exactly the original incidence pattern up to row and column permutations, so \(a\sigma b_c=a b_c\). The identity coefficient of \(a b_c\) is one. In the irreducible decomposition the dimension just computed is the sum of the products of the ranks of the two subgroup projections. The \(\lambda\)-block contributes, by the row-reading trivial vector and the column-reading sign vector. It is therefore the only common block. Central averaging gives a multiple of its central idempotent, and comparison at the identity gives the stated coefficient.
+For a labeled diagram let \(a\) be its row-group sum and \(b_c\) its signed column-group sum. The coefficient at \(\sigma\) in the conjugation average of \(a b_c\) is \(r_\gamma(\sigma)\). Indeed a block containing a row-fixed vector has shape dominating \(\gamma\), by successive horizontal strips. A block containing a column-sign vector has shape dominated by \(\gamma\), by transposition. Only the \(\gamma\)-block can contribute to the central average. Its scalar is fixed by the identity coefficient, which is one because the row and column groups intersect trivially. The same argument applies to \(b_c a\).
 
 \subsection{Tensor states and compression}
 
-Use inner products conjugate-linear in their first argument. On \(j\) tensor factors take place permutations with \(\pi(\sigma)\) putting factor \(\sigma^{-1}(i)\) in position \(i\). For \(e=e_1\otimes\cdots\otimes e_j\),
+Take inner products conjugate-linear in the first argument. On tensor powers let \(\pi(\sigma)\) place the factor formerly at \(\sigma^{-1}(i)\) in position \(i\). For \(e=e_1\otimes\cdots\otimes e_j\) and a character \(\chi\) of \(H\le S_j\), set
 \[
- \|\Pi_\rho e\|^2=\frac{(f^\rho)^2}{j!},\qquad
- x_\rho(B)=\langle\xi_\rho,B^{\otimes j}\xi_\rho\rangle,\qquad
- \xi_\rho=\Pi_\rho e/\|\Pi_\rho e\|.
+ \Pi_\chi=\frac{\chi(e_H)}{|H|}
+             \sum_{\sigma\in H}\overline{\chi(\sigma)}\,\pi(\sigma),
+ \qquad
+ \xi_\chi=\frac{\Pi_\chi e}{\|\Pi_\chi e\|}.
 \]
-Indeed \(B^{\otimes j}\) commutes with \(\Pi_\rho\), and the summand from \(\pi(\sigma)e\) gives \(B[\sigma^{-1}]\). Reindexing by inversion changes the conjugated character coefficient into the character in our definition. The same calculation with the subgroup projection and \(|H|\) in place of \(j!\) works for complex subgroup characters. A mixture is evaluated by a convex combination of the resulting states.
-
-In particular, \(0\preceq B\preceq C\) implies \(0\le x_\varphi(B)\le x_\varphi(C)\), since \(C^{\otimes j}-B^{\otimes j}\) telescopes into positive tensor products. If
+Character orthogonality makes \(\Pi_\chi\) an orthogonal projection, and
+\(\|\Pi_\chi e\|^2=\chi(e_H)^2/|H|\). Since \(B^{\otimes j}\) commutes with place permutations, reindexing by inversion gives
 \[
- \begin{pmatrix}D_a&X\\X^*&D_b\end{pmatrix}\succeq0,
- \qquad\text{then}\qquad
- |x_\varphi(X)|\le x_\varphi(D_a)^{1/2}x_\varphi(D_b)^{1/2}.
+ d_\chi^H(B)=\langle\xi_\chi,B^{\otimes j}\xi_\chi\rangle .
 \]
-For positive definite diagonals, \(D_a^{-1/2}XD_b^{-1/2}\) and its tensor power are contractions; apply Cauchy--Schwarz in the state, and once more to the weights for a mixture. Add \(\epsilon I\) to both diagonals and take a limit in the singular case. For \emph{normal} \(X\), diagonalization allows \(D_a=D_b=|X|=(X^*X)^{1/2}\). Also, for commuting positive semidefinite \(D_1,D_2\) and \(J^{-1}+p^{-1}=1\), \(J,p>1\),
+The formula applies to arbitrary complex \(B\). In particular every such function is nonnegative on the positive semidefinite cone and increases in the Loewner order there, by telescoping the difference of two tensor powers.
+
+Two compression consequences will be useful. Positivity of
+\(\left(\begin{smallmatrix}D_1&X\\X^*&D_2\end{smallmatrix}\right)\)
+implies
 \[
- x_\varphi(D_1D_2)\le x_\varphi(D_1^J)^{1/J}x_\varphi(D_2^p)^{1/p}.
+ |x_\varphi(X)|^2\le x_\varphi(D_1)x_\varphi(D_2).
 \]
-In a simultaneous eigenbasis of the tensor powers this is scalar H\"older with the probability weights of the state.
-
-For a Hermitian matrix \(H\) of rank \(r\) and norm \(\|H\|_\op\le v\), we shall need
-\begin{equation}\label{eq:rank-trace}
- \sum_{|S|=j}|x_\nu(H_S)|\le \frac{v^j s_\nu(1^r)}{f^\nu}
- \qquad(\nu\vdash j).
-\end{equation}
-Apply the projected-vector formula on the \emph{full} tensor space to each ordered tuple of distinct indices. Its absolute matrix element for \(H^{\otimes j}\) is bounded by that for \(|H|^{\otimes j}\) on the same projected vector, by spectral decomposition. Thus the modulus is taken before compression, not after it. Each subset contributes \(j!\) tuples of the same normalized value, and the squared projection norm is \((f^\nu)^2/j!\). Consequently the sum on the left is bounded by \((f^\nu)^{-2}\tr(\Pi_\nu |H|^{\otimes j})\): the distinct tuples supply only part of the diagonal of this positive operator. On the range tensor power the isotypic dimension is \(f^\nu s_\nu(1^r)\), proving~\eqref{eq:rank-trace}.
-
-\subsection{The twisted trace}\label{sec:twisted-trace}
-
-\begin{lemma}[Single-class support]\label{lem:split-support}
-Let \(n\ge2\) and \(\lambda=\lambda'\vdash n\). The unnormalized difference \(\chi^{\lambda^+}-\chi^{\lambda^-}\) vanishes outside cycle type \(h(\lambda)\). There its values on the two \(A_n\)-classes are negatives of one another and have modulus \(\sqrt{z_{h(\lambda)}}=\sqrt{\prod_i h_i}\). Consequently, for every zero-diagonal \(E\),
+For invertible diagonal blocks, factor \(X=D_1^{1/2}KD_2^{1/2}\) with \(K\) a contraction and apply Cauchy--Schwarz in the tensor state. A limit gives the singular case, and Cauchy--Schwarz in the mixture weights gives the assertion for \(\varphi\). Also, if \(H\) is Hermitian of rank \(r\) and norm at most \(v\), then
 \[
- \Delta_\lambda(I+tE)=t^k\Delta_\lambda(I+E),\qquad
- k=n-\mathbf 1_{\{1\in h(\lambda)\}}\in\{n-1,n\}.
+ \sum_{|S|=j}|I_\nu(H[S])|
+       \le \frac{v^j s_\nu(1^r)}{f^\nu}.
 \]
+Here \(s_\nu\) is the Schur polynomial. To see this, take the tensor matrix element on each projected ordered tuple of distinct coordinate vectors. Its modulus is bounded by the matrix element of \(|H|^{\otimes j}\) on the same vector. Each \(j\)-set occurs \(j!\) times, and the squared projection norm is \((f^\nu)^2/j!\). Summing the resulting positive diagonal entries costs at most the full trace on the isotypic component, whose dimension on the range tensor power is \(f^\nu s_\nu(1^r)\).
+
+\subsection{The twisted trace and its orientation}\label{sec:twisted-trace}
+
+Central averaging over \(S_n\) identifies the two constituents of a split pair. Averaging over \(A_n\) retains one further trace in each self-conjugate block. Its phase matters for signed identities between diagrams, so we fix it before taking any estimates.
+
+For a self-conjugate \(\gamma\vdash n\), let \(d_\gamma\) be its diagonal length and \(m_\gamma=(n-d_\gamma)/2\). Define \(\sgn(T)\) as the parity of the permutation obtained by reading \(T\) along successive rows. In the real orthogonal Young basis put
+\[
+ J_\gamma e_T=i^{m_\gamma}\sgn(T)e_{T^t}.
+\]
+Transposing all cells interchanges \(m_\gamma\) pairs, so
+\(\sgn(T^t)=(-1)^{m_\gamma}\sgn(T)\). Hence \(J_\gamma^2=I\), and \(J_\gamma\) is a self-adjoint unitary. Transposition negates the axial difference, while every allowable adjacent swap changes tableau parity. In the two-dimensional Young matrix these facts give
+\[
+ J_\gamma\rho_\gamma(s_i)=-\rho_\gamma(s_i)J_\gamma .
+\]
+The forced row and column actions \(+1,-1\) are interchanged as well.
+
+\begin{lemma}[Exceptional class]\label{lem:split-support}
+The trace \(t_\gamma(\sigma)=\Tr(J_\gamma\rho_\gamma(\sigma))\) vanishes outside the cycle type \(h(\gamma)\). On that type it takes opposite values on the two \(A_n\)-classes, of modulus \(\sqrt{\prod_i h_i}\).
 \end{lemma}
 
 \begin{proof}
-Inserting \(1+\sgn\) in the \(S_n\) inner product gives
+The index-two restriction inner product is
 \[
- \langle\chi^\lambda\!\downarrow A_n,\chi^\mu\!\downarrow A_n\rangle
- =\delta_{\lambda\mu}+\delta_{\lambda,\mu'}.
+ \big\langle\chi^\gamma\!\downarrow A_n,
+              \chi^\eta\!\downarrow A_n\big\rangle
+     =\delta_{\gamma\eta}+\delta_{\gamma,\eta'}.
 \]
-Thus a self-transpose block restricts to two distinct constituents, each with multiplicity one. Odd conjugation interchanges them, since otherwise either summand would be invariant under \(S_n\); their dimensions are equal. The non-self-transpose restrictions are irreducible, and these alternatives exhaust \(A_n\), by restriction of the regular representation. For self-transpose \(\lambda\), the ordinary character is zero on odd elements, which proves the half-sum identity in~\eqref{eq:split-decomp}.
+Thus the two eigenspaces of \(J_\gamma\) afford the two distinct constituents, interchanged by every odd permutation. The trace transforms under conjugation by the sign of the conjugator. An even cycle is an odd element of its own centralizer, and exchanging two equal odd cycles is also odd. For distinct odd cycle lengths the centralizer consists of rotations, all even. Only these latter types can support the trace.
 
-Let \(T_\lambda\) be \(+I\) on one constituent and \(-I\) on the other, and write \(\rho_\lambda\) for the representation. Then
+Let \(k_1>\cdots>k_p\) be distinct odd lengths. Represent their cycles on consecutive intervals in that order, using increasing cycles. Expand each cycle into consecutive adjacent generators. A contribution to the twisted trace requires a tableau path from \(T\) to \(T^t\). The subword of swaps selected on this path induces an involution on the labels. A run of two or more consecutive selected generators would give a cycle of length at least three on labels disjoint from the other runs. Thus the selected swaps are disjoint pairs. Each odd interval has a fixed label, necessarily in a diagonal cell, and \(p\le d_\gamma\).
+
+If \(p=d_\gamma\), each interval contains exactly one fixed label. The first \(j\) intervals form a transpose-stable prefix with \(j\) diagonal cells. It is contained in the first \(j\) principal hooks, so
+\(\sum_{i\le j}k_i\le\sum_{i\le j}h_i(\gamma)\).
+Self-conjugate diagrams correspond bijectively to distinct-odd partitions by their principal hooks. Moreover, matrix-coefficient orthogonality makes the twisted traces orthonormal in uniform \(S_n\)-measure, since
+\(\Tr(J_\gamma^*J_\gamma)/f^\gamma=1\).
+For a representative \(c_k\) of each possible type, the square matrix with entries
 \[
- t_\lambda(\sigma)=\tr(T_\lambda\rho_\lambda(\sigma)),\qquad
- t_\lambda(\tau\sigma\tau^{-1})=\sgn(\tau)t_\lambda(\sigma).
+ \frac{t_\gamma(c_k)}{\sqrt{\prod_i k_i}}
 \]
-On even elements this is the unnormalized character difference. An even-length cycle is an odd centralizer element, as is the exchange of two cycles of the same odd length. Conversely, for distinct odd lengths the centralizer consists of independent rotations, all even. Thus only types \(\gamma\) of distinct odd parts can contribute; each such type splits into two \(A_n\)-classes.
-
-Conjugation by \(T_\lambda\) negates every \(J_i\), so the joint content spectrum shows that \(T_\lambda v_T\) is a phase times \(v_{T^t}\). Represent \(\gamma=(\gamma_1>\cdots>\gamma_m)\) by cycles on consecutive intervals in this order, each cycle written as a consecutive string of simple swaps. A nonzero twisted trace requires a nonzero tableau path from some \(T\) to \(T^t\) in the expansion of these strings. Its selected swaps form a subword; the induced permutation of labels pairs transposed cells and is an involution. A run of two or more selected consecutive swaps in one string makes a cycle of length at least three, disjoint from the cycles of the other runs. Hence all selected swaps are disjoint pairs within their intervals. An odd interval has a fixed label, necessarily in a diagonal cell. We have \(m\le d\), where \(d\) is the diagonal length of \(\lambda\).
-
-If \(m=d\), each interval has exactly one diagonal cell. The first \(i\) intervals form a prefix subdiagram, stable under transposition and with \(i\) diagonal cells. Every cell of this subdiagram lies in one of the first \(i\) principal hooks of \(\lambda\). Thus \(\sum_{j\le i}\gamma_j\le\sum_{j\le i} h_j\) for every \(i\).
-
-Finally, self-transpose diagrams are in bijection with distinct-odd partitions via principal hooks: the diagonal arms are \((h_i-1)/2\). The twisted traces are orthonormal in uniform \(S_n\)-measure by matrix-coefficient orthogonality; the squared norm for one block is \(\tr(T_\lambda^*T_\lambda)/f^\lambda=1\). Within a type, the product of one twisted trace with the conjugate of another is constant. Hence, for canonical representatives \(\sigma_\gamma\), the square matrix
-\[
- \left(\frac{t_\lambda(\sigma_\gamma)}{\sqrt{z_\gamma}}\right)_{\lambda,\gamma},
- \qquad z_\gamma=|C_{S_n}(\sigma_\gamma)|=\prod_i\gamma_i,
-\]
-is unitary. Index its rows by principal hooks and order both axes by increasing part count, then by a linear extension of increasing dominance. The preceding prefix test makes this matrix lower triangular. A triangular unitary matrix is diagonal with unimodular diagonal, giving the asserted magnitude and support. The coefficient in \(\Delta_\lambda\) is \(t_\lambda/f^\lambda\). On the supporting type the only possible fixed point is a single part \(1\), so exactly \(k\) factors of \(I+tE\) contribute a \(t\).
+is therefore unitary. Order both axes by increasing part count and then by a linear extension of increasing dominance. The prefix inequalities make the matrix triangular. A triangular unitary matrix is diagonal with diagonal of modulus one.
 \end{proof}
 
-\subsection{Permanent products, dilution, and column extraction}
-
-In holomorphic polynomials on a standard circular complex Gaussian vector, the monomials are orthogonal with squared norms \(\alpha!\), by angular and radial integration. Thus the squared norm of a product of linear forms is the permanent of their Gram matrix: occurrences of each coordinate in the product and its conjugate are matched bijectively, with exactly the factorial multiplicity. No linear independence of the forms is needed. For multiplication \(M_f\), the adjoint on polynomials is \(\bar f(\partial)\), with conjugated coefficients. Commuting derivatives to the right by the product rule gives the normal-order identity
+Let \(c_\gamma\) denote the product of increasing cycles on consecutive intervals of lengths \(h_1,\ldots,h_{d_\gamma}\), in that order. All the Young matrices are real, so \(t_\gamma(c_\gamma)\in i^{m_\gamma}\RR\). There is a unique \(\varepsilon_\gamma\in\{1,-1\}\) for which
 \[
- M_f^*M_f=\sum_{\alpha}\frac{1}{\alpha!}
-                   M_{\partial^\alpha f}M_{\partial^\alpha f}^* .
+ \widetilde J_\gamma=\varepsilon_\gamma J_\gamma,\qquad
+ \Tr\bigl(\widetilde J_\gamma\rho_\gamma(c_\gamma)\bigr)
+       =i^{m_\gamma}\sqrt{\prod_i h_i}.
 \]
-Indeed choosing the derivatives that act on the multiplying polynomial gives precisely the multi-index binomial coefficients of this sum. If \(f\) is homogeneous of degree \(d\), the terms \(|\alpha|=d\) sum to \(\|f\|^2 I\), and all other terms are positive forms. Hence \(\|fu\|^2\ge\|f\|^2\|u\|^2\). Applied to disjoint products of Gram forms, this proves Lieb's block inequality \(P_{S\cup T}\ge P_S P_T\) for \(S\cap T=\varnothing\). In particular \(1\le P_S\le P_W\) for \(S\subseteq W\) in a correlation matrix. Its principal determinants lie in \([0,1]\), by Gram volume.
-
-For a Bernoulli-\(t\) subset \(W\), with independent retention probability \(t\), we have \(P(t)=\EE P_W\): each moved point of a permutation must be retained, and fixed points have diagonal factor one. Coupling the subsets shows \(P(t)\) is nondecreasing on \([0,1]\).
-
-\begin{lemma}[Permanent floor and extraction]\label{lem:floor-extract}
-For a correlation matrix \(A=I+E\) the following hold.
-\begin{enumerate}[label=(\alph*)]
-\item If \(Q>1/9\), then
-\begin{equation}\label{eq:perm-floor}
- P\ge 1+\frac{1}{162}-\frac{1/729}{1-1/9}=\frac{217}{216}.
-\end{equation}
-\item If \(\lambda=\lambda'\), \(h=\lambda_1\), \(b=h/n\), and \(n-h\ge16{,}810{,}000\), then
-\begin{equation}\label{eq:col-extract}
- I_\lambda(A)\le D_\lambda\,\EE_{|S|=h}\!\left[\det A[S]\,P_{S^c}\right]
-               \le 2D_\lambda\,P(1-b/2),
-\end{equation}
-where fixed-cardinality subsets are uniform.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-For (a), the absolute sum of the permutation terms of support \(j\), with fixed diagonal factors omitted, is at most \(Q^j\). Indeed let \(B=(|E_{uv}|)_{uv}\) be the entrywise modulus. Drop the distinctness of indices in the cycles of lengths \(l\ge2\); summing over cycle counts with their rotation and permutation divisors gives the coefficientwise majorant
+We label the constituents by the eigenspaces of \(\widetilde J_\gamma\). With this orientation,
 \[
- \exp\!\left(\sum_{l\ge2}\frac{z^l\tr(B^l)}l\right)
- \ \le_{\rm coeff}\ \exp\!\left(\sum_{l\ge1}\frac{(zQ)^l}l\right)
+ \Delta_\gamma(A)=\frac1{f^\gamma}\sum_{\sigma\in S_n}
+           \Tr\bigl(\widetilde J_\gamma\rho_\gamma(\sigma)\bigr)A[\sigma].
+\]
+Reversing the labels changes the sign of \(\Delta_\gamma\). Every dominance comparison depends only on \(|\Delta_\gamma|\).
+
+For clarity, the Fourier formula with this convention is as follows. For
+\(X=\sum_\sigma x_\sigma\sigma\in\CC[S_n]\), set
+\(\widehat X_\gamma=\sum_\sigma x_\sigma\rho_\gamma(\sigma)\),
+\(\Fcal_A(X)=\sum_\sigma x_\sigma A[\sigma^{-1}]\), and let \(\Tcal X\) be the average of the conjugates by \(A_n\). Then
+\begin{equation}\label{eq:twirl-fourier}
+\begin{aligned}
+ n!\,\Fcal_A(\Tcal X)
+  ={}&\sum_{\gamma\vdash n} f^\gamma
+           \Tr(\widehat X_\gamma)\,I_\gamma(A)\\
+    &+\sum_{\substack{\gamma\vdash n\\\gamma=\gamma'}}
+        f^\gamma\Tr(\widetilde J_\gamma\widehat X_\gamma)
+                         \,\Delta_\gamma(A).
+\end{aligned}
+\end{equation}
+Indeed conjugation averaging projects each Fourier block onto its \(A_n\)-commutant. This has orthogonal basis \(I,\widetilde J_\gamma\) in a split block and basis \(I\) otherwise. Both basis elements have squared Hilbert--Schmidt norm \(f^\gamma\). Fourier inversion with \(\rho_\gamma(\sigma^{-1})\) gives \eqref{eq:twirl-fourier}, including the ordinary degree on the twisted term.
+
+\subsection{Local bounds for the split correction}
+
+The exceptional class has at most one fixed point. Thus one can reduce the diagonal of a correlation matrix before estimating its split correction. The cost is a single scalar factor even when the diagram has many diagonal cells.
+
+More precisely, write \(\ell=\mathbf 1_{\{1\in h(\lambda)\}}\). For a diagonal \(L\), a zero-diagonal \(R\), and a scalar \(z\),
+\[
+ \Delta_\lambda(R+zL)=z^\ell\Delta_\lambda(R+L).
+\]
+For Hermitian \(Z\), spectral calculus gives
+\(-|Z|^{\otimes n}\preceq Z^{\otimes n}\preceq |Z|^{\otimes n}\).
+Applying this in the two split tensor states and taking their half-difference gives
+\[
+ |\Delta_\lambda(Z)|\le I_\lambda(|Z|).
+\]
+
+To estimate the latter quantity, let \(s_1\ge\cdots\ge s_n\) be the eigenvalues of \(|Z|\). On the \(\lambda\)-isotypic tensor space the largest eigenvalue of \(|Z|^{\otimes n}\) is at most \(\prod_i s_i^{\lambda_i}\). Indeed a word with sorted letter counts \(k_i\) can contain \(\lambda\) only when \(\sum_{i\le j}k_i\le\sum_{i\le j}\lambda_i\) for every \(j\). After the first \(j\) horizontal strips there are at most \(j\) rows. Rearrangement and partial summation give the claimed product bound, with zero eigenvalues handled by continuity. Weighted arithmetic--geometric mean now gives
+\[
+ \prod_i s_i^{\lambda_i}
+ \le \|Z\|_F^n\prod_i(\lambda_i/n)^{\lambda_i/2}.
+\]
+For a self-conjugate diagram, the row and column marginals of a uniform cell coincide. The corresponding entropy bound follows directly from
+\[
+ \left(\prod_i\lambda_i^{2\lambda_i}\right)^{1/n}
+ =\left(\prod_{(i,j)\in\lambda}\lambda_i\lambda_j\right)^{1/n}
+ \le\frac1n\sum_{(i,j)\in\lambda}\lambda_i\lambda_j\le n .
+\]
+Consequently \(|\Delta_\lambda(Z)|\le n^{-n/4}\|Z\|_F^n\).
+
+For \(Q>0\) apply this to \(Z=E+(Q/\sqrt n)I\), of Frobenius norm \(\sqrt2 Q\). Fixed-point scaling gives
+\[
+ |\Delta_\lambda(I+E)|
+ \le 2^{n/2}n^{-n/4}Q^{n-\ell}n^{\ell/2}.
+\]
+The case \(Q=0\) follows directly from the support. For \(n\ge2^{16}\) we have \(2^{n/2}\le n^{n/32}\), and hence
+\begin{equation}\label{eq:local-entropy}
+ Q\le n^{1/8}
+ \quad\Longrightarrow\quad
+ |\Delta_\lambda(I+E)|
+ \le 2^{n/2}n^{-n/8+3/8}\le n^{-n/16}.
+ \end{equation}
+
+Very close to the identity the first nonconstant coefficient gives a stronger comparison. Let \(B=(|E_{ij}|)_{ij}\). The sum of the absolute permutation monomials with support \(j\) is at most \(Q^j\). To see this, drop index distinctness within and across cycles, retaining the divisors for rotations and repeated cycles. The generating series is bounded coefficientwise by
+\[
+ \exp\!\left(\sum_{k\ge2}\frac{z^k\tr(B^k)}k\right)
+ \ \le_{\mathrm{coeff}}\
+ \exp\!\left(\sum_{k\ge1}\frac{(zQ)^k}{k}\right)
  =(1-zQ)^{-1}.
 \]
-Here \(B\) is real symmetric and \(\tr(B^l)\le\|B\|_F^l=Q^l\) for \(l\ge2\). The actual quadratic coefficient of \(P(t)\) is \(\sum_{u<v}|E_{uv}|^2=Q^2/2\). At \(t=1/(9Q)<1\), monotonicity and subtraction of the absolute tail from degree three onwards prove~\eqref{eq:perm-floor}.
+Here \(B\) is real symmetric and \(\tr(B^k)\le\|B\|_F^k\) for \(k\ge2\). The transpositions contribute \(Q^2/2\) to \(P\), while every element of \(A_n\) with nonempty support moves at least three points. Using \(|\psi(\sigma)|\le\psi(e)\) for the two tails gives, for every irreducible \(\psi\) of \(A_n\),
+\begin{equation}\label{eq:local-ball}
+ P-d_\psi^{A_n}(A)
+ \ge \frac{Q^2}{2}-\frac{2Q^3}{1-Q}
+ \ge \frac{Q^2}{4}
+ \qquad(0\le Q\le1/9).
+ \end{equation}
 
-For (b), the coset formula for normalized induction evaluates the induced function in~\eqref{eq:Dlam} as the uniform mean of \(\det A[S]\,I_\mu(A[S^c])\). Indeed only fixed coset copies contribute to the trace, equivalently one averages the conjugates of the subgroup character extended by zero. The \(\lambda\)-weight is \(1/D_\lambda\) and all constituent functions are nonnegative. Ordinary dominance on \(S^c\) proves the first inequality. Discarding \(\det A[S]\le1\) leaves the mean of \(P_U\) at \(|U|=n-h\). If \(W\) has retention probability \(q=1-b/2\), then \(\EE|W^c|=h/2\), so \(\PP(|W|\ge n-h)\ge1/2\). Given this event a uniform \((n-h)\)-subset inside \(W\) is marginally uniform, and its permanent is at most \(P_W\). Thus the mean is at most \(2\EE P_W=2P(q)\).
+\subsection{Permanent products and first-column extraction}
+
+For \(T\subseteq[n]\) write \(P_T=\per A[T]\), with \(P_\varnothing=1\). Realize \(A\) by unit Gram vectors and let \(L_i\) be their linear forms on a standard complex Gaussian space. The holomorphic monomials are orthogonal with squared norms \(\alpha!\), so Wick's identity reads
+\[
+ P_T=\left\|\prod_{i\in T}L_i\right\|^2.
+\]
+For multiplication \(M_f\) by a homogeneous polynomial, its adjoint on polynomials is \(\bar f(\partial)\). The product rule gives
+\[
+ M_f^*M_f=\sum_\alpha\frac1{\alpha!}
+                    M_{\partial^\alpha f}M_{\partial^\alpha f}^*
+             \succeq \|f\|^2 I .
+\]
+The terms of top derivative order sum to the scalar on the right. Thus \(P_{S\cup T}\ge P_SP_T\) for disjoint sets. In particular \(1\le P_S\le P_T\) when \(S\subseteq T\). Independent retention of each coordinate with probability \(t\) gives
+\(\EE P_T=P(t):=\per(I+tE)\), by expanding in permutation monomials.
+
+A long first column forces an alternating block. Keeping its exact induction weight gives access to averaged principal determinants, which will measure the energy left after scaling. Let \(h=\ell(\lambda)\) be the height, and delete the first column and left-justify to obtain \(\mu\). Vertical Pieri gives multiplicity one for \(\lambda\) in
+\(\operatorname{Ind}_{S_{n-h}\times S_h}^{S_n}([\mu]\boxtimes\sgn_h)\).
+Its weight in the normalized induced character is \(D_\lambda^{-1}\), where
+\[
+ D_\lambda=\frac{\binom nh f^\mu}{f^\lambda}
+ =\prod_{i=1}^h\left(1+\frac{\lambda_i-1}{h-i+1}\right),
+ \qquad
+ \log D_\lambda\le\frac{n-h}{h}(1+\log h).
+\]
+Indeed, with \(l_i=\lambda_i+h-i\), the dimension formula is
+\(f^\lambda=n!\prod_{i<j}(l_i-l_j)/\prod_i l_i!\).
+Column deletion subtracts one from every \(l_i\). For the logarithmic estimate use \(\log(1+x)\le x\) and the opposite orderings of
+\(\lambda_i-1\) and \(1/(h-i+1)\).
+
+The coset formula evaluates the induced matrix function as the average of
+\(\det A[S]\,I_\mu(A[S^c])\) over uniform \(h\)-sets. Positivity of the other constituents and ordinary dominance at \(n-h\ge n_1\) give
+\begin{equation}\label{eq:col-extract}
+ \begin{aligned}
+ I_\lambda(A)
+ &\le D_\lambda\,\EE_{|S|=h}\bigl[\det A[S]\,P_{S^c}\bigr]\\
+ &\le D_\lambda P\,\EE_{|S|=h}\det A[S].
+ \end{aligned}
+ \end{equation}
+One also has \(I_\lambda(A)\le2D_\lambda P(1-h/(2n))\). Indeed principal correlation determinants are at most one. A Bernoulli subset of retention \(1-h/(2n)\) has size at least \(n-h\) with probability at least \(1/2\), by Markov's inequality on its complement. On this event a uniform \((n-h)\)-subset of the retained set has its usual uniform marginal and a smaller principal permanent.
+
+\section{Singular-Safe Ordinary Deficit from Order 16,810,000}
+\label{sec:deficit}
+
+\subsection{Quantitative inputs and the choice of scale}
+
+An ordinary upper bound with constant one gives no numerical remainder when the matrix is singular. For bounded cores we obtain a remainder by using two slightly different admissible scales. For two-row diagrams the argument will instead measure the cost of separating a single Gram vector from the others.
+
+We record precisely the inputs from the ordinary theorem. Let \(n\ge n_1\), \(u=(n/n_1)^{1/18}\), and let \(A=I+E\) be a correlation matrix. The adaptive scaling argument in \cite{WuPeng2026SeventeenMillion} applies when
+\[
+ K\ge22,\qquad K>\frac{159}{125}
+                        \left(\log n+\frac{3271}{1000}\right).
+\]
+It gives \(D=\diag(d_i)\), \(d_i\ge1\). With
+\(R=D^{-1/2}ED^{-1/2}\), \(C=I+R\), \(F=\|R\|_F\), and \(S=\log\det D\), its bounds are
+\begin{equation}\label{eq:adaptive-scale}
+ \|R\|_{\op}\le K,\qquad
+ A\preceq D^{1/2}CD^{1/2},\qquad
+ P\ge\exp\!\left(S+\frac{3F^2}{25K}\right).
+\end{equation}
+In particular \(C\) is a correlation matrix. The positive multiplier \(H\) in the scaling argument satisfies, for unit Gram vectors \(v_i\),
+\[
+ K\tr H=\sum_i\min(1,v_i^*Hv_i)\le n,\qquad
+ d_i=\max(1,v_i^*Hv_i).
+\]
+Thus \(d_i\le\max(1,n/K)\le n\).
+
+For \(K_c=(508/20)u\), the bounded-core estimate of
+\cite{WuPeng2026SeventeenMillion} is the pointwise bound
+\begin{equation}\label{eq:bounded-core}
+ I_\mu(I+R)\le\exp\!\left(\frac{3F^2}{25K_c}\right)
+ \qquad\bigl(\|R\|_{\op}\le K_c\bigr)
+\end{equation}
+for a correlation matrix \(I+R\) and a diagram \(\mu\vdash n\) of height \(r\) satisfying \(r\le\mu_i\le4r\) in every row. We also use two shape comparisons. Kunisky's pure peeling takes a diagram of Durfee rank \(r\) to a diagram of height \(r\) containing an \(r\)-square without decreasing its immanant \cite{Kunisky2026}. For a core \((q,\beta)\) of height \(r\ge3\) and \(q\ge4(r-1)\), the width-four comparison bounds its immanant by a convex combination of immanants obtained by horizontal \(q\)-additions to \(\beta\), each of height at most \(r-1\) \cite{WuPeng2026SeventeenMillion}.
+
+For the parameterized use of \eqref{eq:adaptive-scale}, the hereditary deletion condition in its proof is \(2(1-t)\ge e^{12/25}\), where \(Kt^2=1-t\). At \(K=22\),
+\[
+ t=\frac{2}{1+\sqrt{89}}<\frac{200}{1043},\qquad
+ 2(1-t)>\frac{1686}{1043}>1.61649>1.6161>e^{12/25}.
+\]
+The last bound follows by summing the exponential series through degree six and bounding the remaining terms by a geometric series of ratio \(12/(25\cdot8)\). The positive root \(t\) decreases with \(K\), so the hereditary condition holds throughout the stated range.
+
+We use \(K_a=(507/20)u\). Indeed \(16.63<\log n_1<16.64\), and
+\[
+ \frac{507}{20}>\frac{159}{125}(16.64+3.271),\qquad
+ \frac{507}{20}>18\,\frac{159}{125}.
+\]
+Now \(\log n=\log n_1+18\log u\) and \(\log u\le u-1\) for \(u\ge1\). These inequalities verify the logarithmic condition for \(K_a\) at every \(n\ge n_1\).
+
+\subsection{A permanent loss under one deletion}
+
+Write \(f_T=\prod_{i\in T}L_i\), \(M_i=M_{L_i}\), and \(D_i=M_i^*\) in Bargmann--Fock space. Subscripts \(-i\) and \(-ij\) denote complements in \([n]\). The identity \(D_iM_i=I+M_iD_i\) gives
+\[
+ P-P_{-i}=\|D_i f_{-i}\|^2.
+\]
+A single derivative may involve cancellation between several Gram entries. Pairing the losses at \(i\) and \(j\) permits a commutator to recover their common entry \(|A_{ij}|\).
+
+Fix \(i\ne j\). A diagonal unitary change makes \(a=A_{ij}\ge0\) and preserves every principal permanent. On the homogeneous space of degree \(m=n-2\), put
+\[
+ B=aI+M_jD_i,\qquad B^*=aI+M_iD_j,\qquad N_i=M_iD_i .
+\]
+Using \([D_i,M_j]=[D_j,M_i]=aI\) gives
+\begin{equation}\label{eq:fock-commutator}
+ H=[B,B^*]=N_j-N_i,\qquad
+ 2B-[H,B]=a(2I+N_i+N_j).
+\end{equation}
+Indeed \([N_j-N_i,M_jD_i]=2M_jD_i-a(N_i+N_j)\). In coordinates with \(L_i\) a coordinate form, \(N_i\) counts its degree. Thus \(0\le N_i,N_j\le mI\) and \(\|H\|_{\op}\le m\). Taking the expectation of \eqref{eq:fock-commutator} in a unit vector \(w\), and bounding the two commutator terms by Cauchy--Schwarz, gives
+\[
+ 2a\le(m+2)\bigl(\|Bw\|+\|B^*w\|\bigr).
+\]
+
+Take \(f=f_{-ij}\). Then \(Bf=D_i f_{-i}\) and \(B^*f=D_j f_{-j}\). The norm of multiplication by a unit form from degree \(k\) to \(k+1\) is \(\sqrt{k+1}\). Two multiplications give \(P\le n(n-1)\|f\|^2\), whence
+\[
+ (P-P_{-i})+(P-P_{-j})
+ \ge\frac{2|A_{ij}|^2}{n^2}\|f\|^2
+ \ge\frac{2|A_{ij}|^2P}{n^3(n-1)}.
+\]
+The product \(f\) is a nonzero polynomial on the span of the Gram vectors. Its normalization is valid at every positive Gram rank, including rank one. Summing over unordered pairs counts each deletion \(n-1\) times. For a uniform index \(i\) we obtain
+\begin{equation}\label{eq:deletion-loss}
+ 1-\frac{\EE_iP_{-i}}P
+ \ge\frac{Q^2}{n^4(n-1)^2}\ge\frac{Q^2}{n^6}.
+\end{equation}
+
+\subsection{From one deletion to a two-row diagram}
+
+Set
+\[
+ C_s=\EE_{|T|=s}P_TP_{T^c},\qquad D_s=1-C_s/P .
+\]
+The deletion estimate controls \(D_1\). Young symmetrization for a two-row diagram uses the cut specified by its row lengths, which may be nearly balanced. To compare every such cut with a single deletion, we first represent their losses by signs sampled from one common distribution. We claim that
+\begin{equation}\label{eq:cut-transfer}
+ D_s\ge\frac{D_1}{2(n-1)}
+ \qquad(n\ge4,\ 1\le s<n).
+\end{equation}
+
+Fix a cut \(U,V\) of sizes \(p,q\). Symmetrize the tensor of the Gram vectors in each block and normalize the resulting vectors to have norm one. Denote their \(j\)-factor reduced density matrices by \(\rho_U^{(j)},\rho_V^{(j)}\) and put
+\(o_j=\tr(\rho_U^{(j)}\rho_V^{(j)})\), \(o_0=1\).
+The permutations sending exactly \(j\) indices of \(U\) into \(V\) form a single double coset of the block subgroup, of size \(p!q!\binom pj\binom qj\). A representative exchanges \(j\) tensor factors. Its expectation in the product of the two normalized symmetric states is \(o_j\). Restoring the squared symmetrization norms gives the total contribution
+\begin{equation}\label{eq:cut-weights}
+ w_j=P_UP_V\binom pj\binom qj o_j\ge0,\qquad
+ \sum_{j=0}^{\min(p,q)}w_j=P .
+\end{equation}
+This calculation groups the complex permutation monomials before asserting positivity.
+
+Choose \(U,V\) by fair independent colors. Given the cut, choose \(j\) with probability \(w_j/P\), and put \(b'=2j\). Given \(b'\), mark \(b'\) labels and let \(J\) count the marks in a uniform \(s\)-subset. Then
+\begin{equation}\label{eq:bernstein-transfer}
+ \frac{C_s}{P}=\EE(-1)^J .
+\end{equation}
+Indeed, on a cycle of length \(k\), the fair-color average of \(\theta\) to the number of color crossings is
+\(2^{-k}((1+\theta)^k+(1-\theta)^k)\).
+For \(\theta=1-2z\) this equals \((1-z)^k+z^k\), the probability that the cycle is monochromatic under independent Bernoulli-\(z\) colors. Multiplication over cycles and \eqref{eq:cut-weights} give
+\[
+ \sum_{s=0}^n\binom ns z^s(1-z)^{n-s}\frac{C_s}{P}
+       =\EE(1-2z)^{b'} .
+\]
+On the right, include each label independently with probability \(z\) and take the sign of the number of included marks. Conditioning on the subset size gives its degree-\(n\) Bernstein expansion. Uniqueness of the coefficients proves \eqref{eq:bernstein-transfer}.
+
+In particular \(D_1=2\EE b'/n\). To sample a uniform \(s\)-subset, distinguish a uniform unordered pair, put a uniformly chosen member inside and the other outside, and fill the remaining \(s-1\) places uniformly. If the pair contains exactly one mark, reversing its orientation cancels the conditional sign average. Hence
+\begin{equation}\label{eq:pair-orientation}
+ D_s\ge\EE\frac{2b'(n-b')}{n(n-1)}.
+\end{equation}
+For odd \(n\) one always has \(b'\le n-1\), giving \(D_s\ge D_1/(n-1)\).
+
+For even \(n=2t\) the endpoint \(b'=n\) requires an equal cut. A normalized symmetric product \(w\) of \(t\) vectors has Schmidt rank at most \(t\) across its final factor, by grouping the summands according to that factor. Cauchy--Schwarz in Schmidt coordinates gives
+\[
+ |w\rangle\langle w|
+       \preceq t\bigl(\rho_w^{(t-1)}\otimes I\bigr).
+\]
+Indeed, for \(w=\sum_{k=1}^l\sqrt{p_k}\,e_k\otimes f_k\), square its inner product with a test vector and apply Cauchy--Schwarz to the \(l\le t\) summands. Taking the expectation in the other block state gives \(o_t\le t o_{t-1}\). The two binomial factors in \eqref{eq:cut-weights} now give \(w_t\le w_{t-1}/t\). Averaging over cuts yields
+\[
+ n\PP(b'=n)\le2\PP(b'=n-2)\le(n-2)\PP(b'=n-2),
+\]
+where \(n\ge4\). At least half of \(\EE b'\) thus comes from \(b'<n\). Substituting in \eqref{eq:pair-orientation} proves \eqref{eq:cut-transfer} for even orders as well.
+
+For a two-row diagram \((q,t)\), \(q\ge t\ge1\), take the cut of sizes \(q,t\). If \(a\) is the row sum and \(b_c\) the signed column sum, centralizing \(a b_c a/(q!t!)\) gives the same coefficients as centralizing \(a b_c\). Compressing by the row symmetrizers permits us to use the normalized block states of \eqref{eq:cut-weights}. Selecting \(j\) of the \(t\) column transpositions contributes
+\((-1)^j\binom tj P_UP_Vo_j\). Averaging the row labels therefore gives
+\begin{equation}\label{eq:two-row-expansion}
+ I_{(q,t)}(A)=\EE_{|U|=t}
+       \sum_{j=0}^t\frac{(-1)^j}{\binom qj}\,w_j .
+\end{equation}
+The \(j=0\) term is \(P_UP_V\). For \(j\ge1\), the coefficient of \(w_j\) in the loss is at least \(1/2\), except when \(j=q=t\) is even. At that endpoint the coefficient vanishes, but \(w_{t-1}\ge t w_t\), and the coefficient of \(w_{t-1}\) is at least one. Thus \eqref{eq:deletion-loss} and \eqref{eq:cut-transfer} imply
+\begin{equation}\label{eq:two-row-deficit}
+ P-I_{(q,t)}(A)\ge\frac14(P-C_t)
+                  \ge\frac{P Q^2}{8n^7}
+ \qquad(n\ge4).
+\end{equation}
+
+\subsection{Bounded cores and the end of peeling}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deficit}]
+Use \eqref{eq:adaptive-scale} with \(K=K_a\). For a bounded core \(\mu\), Loewner monotonicity, diagonal congruence, and \eqref{eq:bounded-core} on the same \(C\) give
+\[
+ \frac{I_\mu(A)}P
+ \le \exp\!\left[-\frac3{25}(K_a^{-1}-K_c^{-1})F^2\right]
+ =\exp\!\left[-\frac{F^2}{107315u}\right].
+\]
+Since \(d_i\le n\), one has \(F\ge Q/n\). We apply \(1-e^{-x}\ge x/2\) to the smaller exponent
+\[
+ x=\frac{Q^2}{110000u n^2}\le1 .
+\]
+Here \(Q^2\le n(n-1)\) by the correlation bound on the entries. As \(8n^5\ge220000u\), this proves \eqref{eq:deficit} for every bounded core.
+
+For a nontrivial hook, a bottom peel sends \((a,1^k)\) to
+\((a+1,1^{k-1})\). Stop at \((n-1,1)\), where \eqref{eq:two-row-deficit} supplies the loss. For Durfee rank at least two, first peel to a core. A core of height \(r\ge3\) either lies in the bounded box or has first row \(q>4r\), so the width-four height drop applies. Its tail \(\beta\) has \(r-1\) rows and last row at least \(r\). Every output contains \(\beta\) and has height at most \(r-1\). It therefore has height exactly \(r-1\) and contains an \((r-1)\)-square. Iteration ends in a bounded core or at height two. All comparisons take place at the original order and on the original matrix. Convex combinations preserve the common deficit \eqref{eq:deficit}.
+
+For \(1/9<Q\le n^{1/8}\), the deficit exceeds \(P/(648n^7)\), and
+\(P\ge1\) and \(1/(648n^7)\ge n^{-n/16}\) throughout \(n\ge n_1\).
+Equation~\eqref{eq:local-entropy} therefore pays for the split correction. Equation~\eqref{eq:local-ball} covers \(Q\le1/9\).
 \end{proof}
 
-\section{Small-Width, Large-Energy, and Local Regimes}\label{sec:regimes}
+\section{Self-Conjugate Spectral Polar Bound and Explicit Closure at
+\texorpdfstring{\(N_{\mathrm{split}}=10^{11}\)}{100,000,000,000}}
+\label{sec:threshold-1e11}
 
-Throughout the large-order argument put \(L=1+\log n\). For self-conjugate \(\lambda\) write \(h=\lambda_1=\ell(\lambda)\) and \(b=h/n\). Its first row and column already occupy \(2h-1\) cells, so \(n-h\ge(n-1)/2\), including for hooks.
-
-\subsection{Paying for a diagonal supermatrix}
-
-Diagonal congruence alone cannot decrease correlations after renormalization. Nor can one always subtract a private positive diagonal: if \(\mathbf 1\mathbf 1^*-D_0\succeq0\) with \(D_0\ge0\) diagonal, testing on \(e_i-e_j\) forces \(D_0=0\). We instead \emph{add} a diagonal before normalizing, and choose its entries by a dual problem so that the original permanent pays the congruence factor as well as a residual energy cost.
-
-\begin{proposition}[Dual selective scaling]\label{prop:dual-scaling}
-Let \(A\) be a correlation matrix and \(K\ge\max\{100,9(1+\log n)\}\). There is a diagonal \(D=\diag(d_i)\succeq I\) such that for
+The Frobenius restriction in Theorem~\ref{thm:deficit} cannot be inferred from the ordinary loss. For example, take \(n=2n_1+1\), let \(J_2\) be the two-by-two all-ones matrix, and take
 \[
- C=D^{-1/2}AD^{-1/2}+I-D^{-1}=I+R,\qquad
- S_D=\sum_i\log d_i,\qquad F=\|R\|_F,
+ A=J_2^{\oplus100}\oplus I_{n-200},\qquad h(\lambda)=(n-4,3,1).
 \]
-one has
-\begin{equation}\label{eq:dual-budget}
- \|R\|_\op\le K,\qquad \log\per A\ge S_D+\frac{F^2}{12K}.
+Here \(\det A=0\), \(P=2^{100}\), and \(Q^2=200\), so \(Q>n^{1/8}\) because \(n<200^4\). The width is \(h=(n-3)/2\), and \(b=h/n\) satisfies \(bQ/8<1<\log(4D_\lambda)\). Thus neither a small Frobenius radius nor a gain of size \(bQ/8\) paying the column dimension factor accounts for this example. Its exceptional monomials actually vanish. This suggests estimating the matrix function on its exceptional support before comparing it with the ordinary deficit.
+
+\subsection{Two flag estimates}
+
+For the rest of the section \(\lambda=\lambda'\) has height and width \(h\), and
+\[
+ b=\frac hn,\qquad B(b)=b\left(1+\tfrac12\log(1/b)\right),
+ \qquad W(b)=\frac{\exp(B(b))}{1-b}.
+\]
+We work with \(h<n\). The entropy estimate in \eqref{eq:local-entropy} uses only one spectral moment. A flag integral keeps both the trace and the largest eigenvalue, and its normalization can be bounded by pairing cells across the diagonal.
+
+\begin{lemma}[Self-conjugate spectral estimates]\label{lem:spectral-flag}
+For \(H\succeq0\), put \(a=\tr H/n\) and \(M=\|H\|_{\op}\). Then
+\begin{equation}\label{eq:spectral-pairing}
+ I_\lambda(H)^{2/n}
+ \le W(b)^2\left(a^2+abM+\frac{M^2}{4n}\right).
 \end{equation}
-In particular \(C\) is a correlation matrix, and a split violation at \(A\) implies
-\begin{equation}\label{eq:scaled-viol}
- I_{\lambda^\pm}(C)>\exp(F^2/(12K))
+If \(I+R\) is a correlation matrix, \(\|R\|_{\op}\le K\),
+\(F=\|R\|_F\), and \(\rho=bK/(1-b)<1\), then
+\begin{equation}\label{eq:backward-haar}
+ I_\lambda(I+R)
+ \le \exp\!\left(nB(b)+
+       \frac{bF^2}{2(1-b)^2(1-\rho)}\right).
 \end{equation}
-for the violating sign.
-\end{proposition}
-
-\begin{proof}
-First we establish a hereditary bound needing only \(K\ge100\). If a correlation matrix \(C\) has \(\sum_{j\ne i}|C_{ij}|^2\le K\) at each row, put \(\mathcal E(V)=\sum_{i\ne j\in V}|C_{ij}|^2\). We claim
-\begin{equation}\label{eq:hereditary-bulk}
- \log\per C[V]\ge \mathcal E(V)/(12K)\qquad\text{for every }V.
-\end{equation}
-Set \(B=aI+(1-a)C\), \(a=4/5\). Its permanent on \(V\) is a convex average of subpermanents of \(C[V]\), hence at most \(\per C[V]\). We prove the bound for \(\per B[V]\) with the same \(\mathcal E(V)\). If \(V\) is inclusion-minimal failing it, fix \(i\in V\), \(W=V-\{i\}\). For \(j\in W\),
-\[
- \frac{\per B[W]}{\per B[W-\{j\}]}
- \le \exp\!\left(\frac{\mathcal E(V)-\mathcal E(W-\{j\})}{12K}\right)
- \le e^{1/3}.
-\]
-In the numerator use inclusion in the failing \(V\); in the denominator use minimality. Deleting two vertices loses at most \(4K\) of ordered energy.
-
-Realize the linear forms of \(B\) with a private summand \(\sqrt a\,z_j\) for each \(j\), orthogonal to all common coordinates. Let \(p\) be their product on \(W\), and \(p_{-j}\) the product omitting \(j\). In each private variable only the states \(1,z_j\) occur. The truncated lowering operator \(L_j\) sends \(z_j\) to \(1\) and \(1\) to zero, with
-\[
- L_jp=\sqrt a\,p_{-j},\qquad L_j^*L_j-L_jL_j^*=2L_j^*L_j-I.
-\]
-For \(L_u=\sum_j u_jL_j\), distinct-coordinate commutators vanish. Dropping \(\|L_u^*p\|^2\ge0\) in the commutator identity yields
-\[
- \left\|\sum_j u_jp_{-j}\right\|^2
- \ge\sum_j|u_j|^2\left(2\|p_{-j}\|^2-\|p\|^2/a\right).
-\]
-For the new unit form at \(i\), use instead its \emph{untruncated} multiplication operator \(M\), for which \(M^*M=I+MM^*\). The coefficients of \(M^*p\) in the deletion sum have moduli \((1-a)|C_{ij}|\), by directional differentiation. Since \(\|p_{-j}\|^2/\|p\|^2\ge e^{-1/3}\) and \(2e^{-1/3}-5/4\ge 2(1-1/3)-5/4=1/12\),
-\[
- \frac{\per B[V]}{\per B[W]}=1+\frac{\|M^*p\|^2}{\|p\|^2}
- \ge 1+\frac{x}{300},\qquad x=\sum_{j\in W}|C_{ij}|^2\le K.
-\]
-Concavity gives \(\log(1+x/300)\ge(x/K)\log(1+K/300)\ge x/(6K)\), since \(\log(4/3)\ge1/4\). This pays \((\mathcal E(V)-\mathcal E(W))/(12K)\), a contradiction. This proves~\eqref{eq:hereditary-bulk}.
-
-Now write \(A=(v_i^*v_j)\) with unit vectors \(v_i\). Minimize \(\sum x_i\) subject to
-\[
- x_i\ge0,\qquad \mathcal A(x)=\sum_i e^{-x_i}v_iv_i^*\preceq KI.
-\]
-Strict matrix feasibility holds by taking all \(x_i\) large, and compact sublevel sets give a minimizer. Write \(d_i=e^{x_i}\) there. To see the dual conditions, separate \((S_D,0)\) from the open upper image of the pairs \((\sum x_i,\mathcal A(x)-KI)\), \(x\ge0\), with strict scalar and positive definite matrix increments. This image is convex by scalar exponential convexity against the positive matrices \(v_iv_i^*\). Its separating coefficients are nonnegative and positive semidefinite, respectively, by the upper-image property. The scalar coefficient cannot vanish, by strict matrix feasibility. Normalize it to one and denote the matrix coefficient by \(H\succeq0\). Passing to the boundary gives
-\(\sum x_i+\tr(H(\mathcal A(x)-KI))\ge S_D\) on the orthant. Feasibility at the minimizer gives equality and trace complementarity. Thus, with \(l_i=v_i^*Hv_i\), minimizing \(x_i+e^{-x_i}l_i\) separately gives
-\[
- d_i=\max(1,l_i),\qquad K\tr H=\sum_i l_i/d_i=\sum_i\min(1,l_i).
-\]
-
-The scaled Gram \(A_0=D^{-1/2}AD^{-1/2}\) has norm at most \(K\) by the constraint. Thus \(-I\preceq R=A_0-D^{-1}\preceq KI\), and
-\(\sum_{j\ne i}|R_{ij}|^2\le(A_0^2)_{ii}\le K(A_0)_{ii}\le K\). Expanding the private diagonal \(I-D^{-1}\) expresses \(\per C[V]\) as the mean of subpermanents of \(A[V]\) with independent retention probabilities \(1/d_i\). In particular \(\per C[V]\le\per A[V]\).
-
-If \(H=0\), then \(D=I\) and~\eqref{eq:hereditary-bulk} suffices. Otherwise put \(T=\tr H>0\), sort \(b_i=\min(1,l_i)\) decreasingly, and take the largest \(m\) maximizing \(m b_m\). The first \(m\) indices \(U\) include all \(d_i>1\), and
-\[
- K T=\sum_i b_i\le m b_m\sum_{i=1}^n1/i,\qquad m b_m\ge9T .
-\]
-In particular all \(l_i\) on \(U\) are positive. For \(g\) circular complex Gaussian of covariance \(H\), project the \(v_i\) onto the line of \(g\), almost surely defined even if \(H\) is singular. The projected Gram is smaller in Loewner order, hence
-\[
- \per A[U]\ge m!\prod_{i\in U}\frac{|v_i^*g|^2}{\|g\|^2}.
-\]
-Take logarithms and expectations. Each \(|v_i^*g|^2/l_i\) is unit exponential, of mean logarithm at least \(-1\) by integrating the negative part on \((0,1)\). Also \(\EE\log\|g\|^2\le\log T\) and \(\log(m!)\ge m\log m-m\). Using \(l_i=d_i b_i\), we obtain
-\[
- \log\per A[U]\ge\sum_{i\in U}\log l_i+m\log(m/T)-2m
- \ge S_D+m(\log9-2)>S_D+m/6 .
-\]
-For the last comparison \(e<2.72\) by its factorial series and \(e^{1/6}\le6/5\). At most \(2mK\) of \(F^2\) is incident to \(U\). Apply~\eqref{eq:hereditary-bulk} on \(U^c\) and the permanent block inequality to get~\eqref{eq:dual-budget}.
-
-Finally, the order comparison is
-\[
- D^{1/2}CD^{1/2}=A+(D-I)\succeq A.
-\]
-Monotonicity of the subgroup tensor state and diagonal congruence give \(I_{\lambda^\pm}(A)\le e^{S_D} I_{\lambda^\pm}(C)\). Together with~\eqref{eq:dual-budget} this proves~\eqref{eq:scaled-viol}.
-\end{proof}
-
-\subsection{Three sufficient regimes and the split correction}
-
-\begin{proposition}\label{prop:regimes}
-Let \(n\ge2\cdot10^{12}+1\), \(K=9(1+\log n)\), and let \(\lambda=\lambda'\vdash n\), \(A=I+E\) a correlation matrix. Each of the first three conditions below implies \(I_{\lambda^\pm}(A)\le P\).
-\begin{enumerate}[label=(\roman*)]
-\item \(b(1+\log(1/b))\le 1/(10000K^2)\).
-\item \(bQ/8\ge\log(4D_\lambda)\); in particular \(Q\ge32b^{-2}(1+\log n)\) suffices.
-\item \(Q\le1/9\).
-\item Independently of these conditions, at every order admitting a split and for \(Q>0\),
-\begin{equation}\label{eq:entropy-split}
- |\Delta_\lambda(A)|\le
- \left(\frac{\sqrt{2n}}{n^{1/4}}\right)^n
- \left(\frac{Q}{\sqrt n}\right)^k,\qquad
- k=n-\mathbf1_{\{1\in h(\lambda)\}}.
-\end{equation}
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-\emph{(i): a flag estimate.}
-Suppose there is a violation and use \(C=I+R\) of Proposition~\ref{prop:dual-scaling}. We first establish, for any \(B\succeq0\), a cap involving
-\[
- G_B=\|B-I\|_F,\qquad \rho=\frac{b\|B-I\|_\op}{1-b}<1,\qquad
- T\ge\max(0,\tr(B-I)).
-\]
-It is
-\begin{equation}\label{eq:flag-cap}
- \log(2I_\lambda(B))\le
- \log2+\frac{h\log(n/h)}{1-b}+\frac h2+
- \frac{h+T}{1-b}+\frac{bG_B^2}{2(1-b)^2(1-\rho)} .
-\end{equation}
-A zero matrix function needs no upper log estimate. Choose a square Gram factor \(B=V^*V\), put \(M(x)=V\diag(x)V^*\), and let \(G_l\) consist of the first \(l\) columns of an \(n\times h\) standard complex Gaussian matrix. With \(l_j=\lambda'_j\), form
-\[
- \mathcal L(x)=\prod_{j=1}^h\det(G_{l_j}^*M(x)G_{l_j}).
-\]
-The coefficient of \(x_1\cdots x_n\) in \(\EE\mathcal L(x)\) is \(n! I_\lambda(B)\). Indeed expand the determinants by column permutations of diagram cells, with their signs. A Gaussian column is used in all slots of one diagram row, so matching its occurrences permutes the slots of that row. Each combined row-column permutation gives a product of traces of powers of \(M(x)\), one trace per cycle. Expanding the rank-one summands of \(M(x)\) in the squarefree coefficient labels the slots bijectively and gives the entry product of \(B\) on the relabeled cycles. Summation over the bijections is \(n!\) times the central average of the symmetrizer computed in Section~\ref{sec:prelim}. Either cycle orientation gives the same central character.
-
-For fixed Gaussian columns, the squarefree coefficient as a fraction of \(\mathcal L(\mathbf1)\) is at most
-\begin{equation}\label{eq:flag-fraction}
- \exp\!\left(-n+\frac{h\log(n/h)}{1-b}\right).
-\end{equation}
-A deficient frame \(V^*G_{l_j}\) has all maximal minors zero, so then the polynomial vanishes. Otherwise, by Cauchy--Binet, the fraction is the probability \(p_0\) that independent sets \(S_j\) of sizes \(l_j\) form a disjoint cover: their probabilities are the squared maximal minors of orthonormal frames spanning \(\operatorname{col}(V^*G_{l_j})\). Denote their projections by \(P_j\); the spaces are nested. Suppose \(p_0>0\). For any reveal order, let \(B_j\) be the union of the previously revealed sets, and let \(a_j(B_j)\) be the independent avoidance probability for set \(j\). The law that samples successively conditional on avoidance has density \(\prod_j a_j(B_j)^{-1}\) relative to the independent law on successful paths; a dead end can be sent to a cemetery point. Nonnegativity of the relative entropy of the success-conditioned law with respect to this sequential law gives
-\[
- \log p_0\le\EE_{\rm succ}\sum_j\log a_j(B_j).
-\]
-Writing \(I_B\) for coordinate projection on \(B\), Cauchy--Binet expresses \(a_j(B_j)\) as the determinant of the compression of \(I-I_{B_j}\) to the frame. Determinant AM--GM bounds it by \((1-\tr(P_j I_{B_j})/l_j)^{l_j}\).
-
-Give the sets independent uniform reveal times. Conditional on the time \(t\) of set \(j\) and on a successful cover, each label outside \(S_j\) belongs to an earlier set with probability \(t\). Further,
-\(\sum_j\tr(P_j I_{S_j})\le h\), since the largest projection has rank \(h\) and the sets are disjoint. Jensen's inequality for the logarithm, first in the times and then with weights \(l_j/n\), now gives
-\[
- \log p_0\le n\int_0^1\log(1-t(1-b))\,dt
- =-n+\frac{h\log(n/h)}{1-b}.
-\]
-This proves~\eqref{eq:flag-fraction} without a diagonal normalization of \(B\).
-
-Orthogonalize the Gaussian columns. The squared successive residual lengths are independent gamma variables of shapes \(n-i+1\), scale one, independent of the orthonormal frame \(u_1,\ldots,u_h\). This follows at each step from the isotropic Gaussian in the orthogonal complement, whose length law depends only on its dimension. In a prefix determinant the squared lengths multiply, so their total expected factor is
-\[
- \prod_i\prod_{a=0}^{\lambda_i-1}(n-i+1+a)
- \le n^n\exp\!\left(\sum_i\frac{\lambda_i(\lambda_i-1)}{2n}\right)
- \le n^n e^{h/2}.
-\]
-Hadamard bounds the remaining frame product by
-\(\prod_i(u_i^*M(\mathbf1)u_i)^{\lambda_i}\le
-\exp(\sum_i\lambda_i u_i^*R'u_i)\), \(R'=M(\mathbf1)-I\), isospectral to \(B-I\).
-Condition on the first \(i-1\) columns and put \(d_i=n-i+1\), with \(V_i\) the compression of \(R'\) to their orthogonal complement. Average over an independent squared Gaussian radius of mean \(d_i\). Convexity of the exponential, followed by Gaussian integration in an eigenbasis, gives
-\[
- \EE\!\left[e^{\lambda_i u_i^*R'u_i}\mid u_1,\ldots,u_{i-1}\right]
- \le\det(I-(\lambda_i/d_i)V_i)^{-1}.
-\]
-Here \(\|(\lambda_i/d_i)V_i\|_\op\le\rho\), \(\|V_i\|_F\le G_B\), and \(\tr V_i\le T+i-1\), since \(R'\succeq-I\). Using
-\(-\log(1-x)\le x+x^2/(2(1-\rho))\) for \(|x|\le\rho\), the conditional log cost is at most
-\[
- \frac{\lambda_i}{d_i}(T+i-1)+
- \frac{\lambda_i^2G_B^2}{2d_i^2(1-\rho)} .
-\]
-Iterate these bounds backwards. With \(\sum\lambda_i=n\), \(\sum\lambda_i^2\le nh\), \(d_i\ge n-h\), their sum is at most the last two terms of~\eqref{eq:flag-cap}. Combining the length factors with~\eqref{eq:flag-fraction} and dividing by \(n!\ge(n/e)^n\) proves the cap.
-
-\smallskip
-\noindent\emph{The circle and the energy constraint.}
-Let \(L_b=h(1+\log(n/h))\le n/(10000K^2)\) and \(J=n/(16K)\). Apply~\eqref{eq:flag-cap} to \(C\) with \(T=0\). On \(|t|=2\), apply it also to \(B=|I+tR|\). Normality gives \(G_B\le2F\) and \(\|B-I\|_\op\le2K\); the tangent bound
-\[
- |1+z|\le 1+\RePart z+|z|^2/2
-\]
-on each eigenvalue, together with \(\tr R=0\), permits \(T=2F^2\), not necessarily zero. In both applications \(b\le1/(10000K^2)\), \(K\ge100\), so \(b,\rho\le1/100\). The constant and diagram terms are at most \(4L_b\) by \(\log2\le h\) and \(1/(1-b)\le100/99\); the coefficient of \(G_B^2\) is at most \(b\) since \((100/99)^3<2\). Thus
-\[
- \log(2I_\lambda(C))\le4L_b+bF^2,\qquad
- \log(2I_\lambda(|I+tR|))\le4L_b+3F^2 ,
-\]
-where \(2/(1-b)+4b\le3\). Comparing the first estimate to~\eqref{eq:scaled-viol} yields \(F^2\le48K L_b/(1-12bK)\le50K L_b\). For \(p(t)=I_{\lambda^\pm}(I+tR)\), normal polar contraction and \(I_{\lambda^\pm}\le2I_\lambda\) on the modulus give
-\begin{equation}\label{eq:cauchy-cap}
- \max_{|t|=2}|p(t)|\le e^{151K L_b}\le e^{J/4},
-\end{equation}
-since \(151/10000\le1/64\).
-
-\smallskip
-\noindent\emph{Small supports and the masked Gaussian moment.}
-For \(2\le k\le J<n-1\), Lemma~\ref{lem:split-support} identifies the coefficient of \(p\) with its ordinary counterpart. For a type \(\tau\) on \(k\) moved points, write \(m_j\) for the number of \(j\)-cycles, \(z_\tau=\prod_{j\ge2}j^{m_j}m_j!\), and \(r_\tau\) for the value of \(r_\lambda\) with the other points fixed. Let \(X\) be an \(h\times h\) matrix of independent standard complex Gaussians in the cells of \(\lambda\), zero off the diagram. We claim
-\begin{equation}\label{eq:masked-moment}
- (n)_k |r_\tau|\le
- \EE\prod_{j\ge2}\tr((X^*X)^j)^{m_j}\le \EE\|X\|_4^{2k},
- \qquad (n)_k=n(n-1)\cdots(n-k+1),
-\end{equation}
-where \(\|\cdot\|_4\) is the Schatten norm. In the relabeled symmetrizer a fixed cell of a column-row product must be fixed by both factors: the row and the column intersect just there. Thus multiplying the central coefficient by \((n)_k\) gives the signed count on injections of the moved slots into cells, the other labels being unrestricted. Drop the signs and allow repeated cells, retaining the condition that every joint row-column index is a cell. For a permutation \(\sigma\) of type \(\tau\), the trace product on the right expands with factors
-\(\prod_{a=1}^k\overline{X_{u_a,v_a}}X_{u_a,v_{\sigma(a)}}\).
-A pairing \(\pi\) of unconjugated slots to conjugated slots requires the row index to be constant on cycles of \(\pi\) and the column index on cycles of \(\sigma\pi^{-1}\), with all joint indices allowed. These are exactly the relaxed assignments for the row factor and the complementary column factor. This proves the first bound. The second follows from \(\|X\|_{2j}\le\|X\|_4\) for \(j\ge2\).
-
-The two pairings at fourth order give
-\[
- \EE\|X\|_4^4=\sum_i\lambda_i^2+\sum_j(\lambda'_j)^2\le2nh .
-\]
-To pass to the required moment, \(f(X)=\|X\|_4\) is \(1\)-Lipschitz in the real Euclidean norm of the masked entries. Center by Jensen against an independent copy \(Y\), and interpolate by \(X\cos u+Y\sin u\), \(0\le u\le\pi/2\). At each time the velocity is independent of the position, with real coordinate variance \(1/2\). Conditional on the position the directional derivative has \(2k\)-moment at most \(\prod_{j=1}^k(j-1/2)\le(k/2)^k\) by AM--GM. The differentiation holds almost everywhere along the path, or by smoothing the Lipschitz function first. Integration and Minkowski give
-\[
- \|f(X)-\EE f(X)\|_{L^{2k}}
- \le \|f(X)-f(Y)\|_{L^{2k}}\le(\pi/2)\sqrt{k/2}\le(9/8)\sqrt k .
-\]
-Since \((n)_k\ge[n(1-1/(16K))]^k\),~\eqref{eq:masked-moment} yields
-\[
- |r_\tau|\le B_0^k,\qquad
- B_0=\frac{\big((2b)^{1/4}+(9/8)/\sqrt{16K}\big)^2}{1-1/(16K)}
- \le\frac1{6K}.
-\]
-Indeed \((2b)^{1/4}\sqrt K\le1/8\), and
-\((1/8+9/32)^2/(1-1/1600)<1/6\).
-
-\smallskip
-\noindent\emph{Summing types.}
-Let \(F_\tau(R)\) be the sum of the entry products on the moved indices of all permutations of nonfixed type \(\tau\), and \(c=\sum_jm_j\). We have
-\begin{equation}\label{eq:cardioid-type}
- |F_\tau(R)|\le z_\tau^{-1}2^{k-2m_2}F^{2c}K^{k-2c}.
-\end{equation}
-Choose the disjoint transpositions first; their weights are nonnegative and, relaxing distinctness, sum to at most \((F^2/2)^{m_2}/m_2!\). On the complementary compression \(R_0\), take independent \(Z_i=2e^{it_i}\) with angular density \((1+\cos t_i)/(2\pi)\), and \(Z=\diag(Z_i)\). Their moments are \(1\) at degrees zero and one, zero at every integer degree at least two. In the product of traces \(\tr((ZR_0)^j)\) for the remaining cycles, phase averaging therefore retains exactly distinct vertex indices. Each trace has modulus at most \(2^jF^2 K^{j-2}\), by two Hilbert--Schmidt factors and \(j-2\) operator norms. Dividing by rotations and permutations of equal cycles proves~\eqref{eq:cardioid-type}. The estimate is for an ordinary type sum, not a signed half-class sum.
-
-With \(y=2KB_0\le1/3\), summing the exponential series for these cycle counts gives
-\[
-\begin{split}
- 1+\sum_{2\le k\le J}|[t^k]p(t)|
- &\le\exp\!\left(F^2B_0^2
-            \left(\frac12+\sum_{j\ge3}\frac{4y^{j-2}}{j}\right)\right)\\
- &\le\exp\!\left(F^2B_0^2\left(\frac12+\frac{4y}{3(1-y)}\right)\right)
- \le e^{F^2/(24K)}.
-\end{split}
-\]
-For \(k>J\), Cauchy's bound from~\eqref{eq:cauchy-cap} sums to at most \(2e^{-J/4}\), using \(\log2\ge1/2\) and allowing nonintegral \(J\). This is at most \(768/J^3\le1/(240000K^3)\). Indeed \(J/K=n/(16K^2)\ge1000\): \(n/(1+\log n)^2\) increases for \(1+\log n>2\), and at \(10^{12}\) one has \(K\le9(1+36)\) by \(\log10<3\). If \(F\ge1/(100K)\), the tail is at most \(F^2/(24K)\). As \(e^x+d\le e^{x+d}\) for \(x,d\ge0\), this contradicts~\eqref{eq:scaled-viol}. If \(F<1/(100K)\), use instead the absolute support bound in the proof of Lemma~\ref{lem:floor-extract}, with \(F\) in place of \(Q\): normalized character coefficients have modulus at most one and the split function has no transposition term. Hence
-\[
- |p(1)-1|\le F^3/(1-F)\le F^2/(12K),
-\]
-also inconsistent with the strict inequality~\eqref{eq:scaled-viol}. This proves (i).
-
-\smallskip
-\noindent\emph{(ii): extraction against the determinant.}
-Since \(n-h\ge(n-1)/2\ge10^{12}\), the first inequality of~\eqref{eq:col-extract} and \(P_{S^c}\le P\) give
-\[
- 2I_\lambda(A)\le2D_\lambda P\,\EE_{|S|=h}\det A[S].
-\]
-The mean determinant decreases with subset size: adjoining a unit vector multiplies squared Gram volume by at most one, also when the initial volume is zero. A Bernoulli-\(t\) set at \(t=b/2\) has size at most \(h\) with probability at least \(1/2\), by Markov's inequality. Its mean determinant is \(\det((1-t)I+tA)\) by principal-minor expansion. Thus
-\[
- \EE_{|S|=h}\det A[S]\le 2\det(I+tE)
- \le 2\exp\!\left(-\frac{t^2Q^2}{2(1+tQ)}\right).
-\]
-For the last inequality \(I+tE\succ0\); integrate \(x/(1+x)\) to obtain
-\(x-\log(1+x)\ge x^2/(2(1+\max(x,0)))\), and sum on the trace-zero perturbation \(tE\). Under (ii), \(tQ\ge1\), so the exponent is at most \(-tQ/4=-bQ/8\). Hence \(2I_\lambda(A)\le P\). The simplified condition follows from \(\log(4D_\lambda)\le2+b^{-1}L\le 4b^{-1}L\).
-
-\smallskip
-\noindent\emph{(iii): the local deficit.}
-The identity coefficients cancel in \(P-I_{\lambda^\pm}\); the permanent gains exactly \(Q^2/2\) on transpositions, absent from \(A_n\). The absolute tail from degree three is at most \(Q^3/(1-Q)\) for each of the two functions being compared. Thus for \(Q\le1/9\),
-\[
- P-I_{\lambda^\pm}(A)\ge Q^2/2-2Q^3/(1-Q)\ge Q^2/4 .
-\]
-
-\smallskip
-\noindent\emph{(iv): the entropy bound.}
-Let \(H\succeq0\) have descending eigenvalues \(\alpha_i\). On the space alternating in the slots of each diagram column, the norm of \(H^{\otimes n}\) is bounded by the product of the exterior-power norms,
-\(\prod_j\prod_{i\le\lambda'_j}\alpha_i=\prod_i\alpha_i^{\lambda_i}\).
-Relabeled column-times-row symmetrizers have images in such spaces and their central average is a nonzero scalar on the \(\lambda\)-isotypic space. Since the alternating spaces are invariant for the self-adjoint tensor action, its spectral space above this bound is orthogonal to all their images. Therefore \(I_\lambda(H)\le\prod_i\alpha_i^{\lambda_i}\). For \(p_i=\lambda_i/n>0\) on nonempty rows, weighted AM--GM on \(\alpha_i^2/p_i\) gives
-\[
- I_\lambda(H)\le\|H\|_F^n e^{-n\mathcal H(p)/2},\qquad
- \mathcal H(p)=-\sum_i p_i\log p_i .
-\]
-The uniform cell of a self-transpose diagram has both marginals \(p\), so entropy subadditivity gives \(\log n\le2\mathcal H(p)\). This proves \(I_\lambda(H)\le\|H\|_F^n n^{-n/4}\), including for singular \(H\).
-
-For \(|t|=\sqrt n/Q\), \(M_t=I+tE\) is normal and \(\||M_t|\|_F^2=n+|t|^2Q^2=2n\). Polar contraction on each split constituent bounds the modulus of their half-difference by their half-sum on \(|M_t|\), namely \(I_\lambda(|M_t|)\). Lemma~\ref{lem:split-support} gives \(|t|^k|\Delta_\lambda(A)|=|\Delta_\lambda(M_t)|\). Substitution proves~\eqref{eq:entropy-split}.
-\end{proof}
-
-\section{Closing the Singular Moderate-Energy Sliver at \texorpdfstring{$N_{\mathrm{split}}=2^{5120}$}{N(split) = 2 to the power 5120}}\label{sec:explicit-sliver}
-
-Take \(n\ge2^{5120}\) and suppose a self-conjugate diagram and a correlation matrix escape conditions (i)--(iii) of Proposition~\ref{prop:regimes}. Since \(b\ge1/n\), failure of (i) gives \(b^{-1}<10000K^2 L\); failure of (ii) gives \(Q<8b^{-1}\log(4D_\lambda)\le24b^{-2}L\) by~\eqref{eq:Dlam}. Thus
-\begin{equation}\label{eq:sliver-budgets}
- b^{-1}\le2^{20}L^3,\qquad 1/9<Q\le2^{45}L^7,\qquad
- Q^2\le u:=2^{90}L^{14}.
-\end{equation}
-
-A deficit proportional to \(\det A\) cannot absorb even a very small error on the regular simplex \(\frac n{n-1}(I-\mathbf1\mathbf1^*/n)\), which is singular with \(Q^2=n/(n-1)\). Nor does bounded \(Q\) force small \(\log P\): the matrix \((1-2/n)I+(2/n)\mathbf1\mathbf1^*\) has \(Q<2\) and \(\log P=\Theta(n)\). Indeed the terms moving \(k=\lfloor n/4\rfloor\) labels alone contribute at least \((n)_k(2/n)^k/3\ge(3/2)^k/3\) for \(k\ge2\), by the derangement fraction \(\sum_{j=0}^k(-1)^j/j!\ge1/3\), whereas summing \(2^k\) over all supports bounds the permanent from above. We therefore separate matrices on which the permanent can pay the column extraction cost from those on which its logarithm can be used to localize the spectrum.
-
-The dividing value is
-\begin{equation}\label{eq:cutoff}
- V_{\rm cut}=\frac{8(1+Q^2)}b
-   \left(\log4+\log D_\lambda+\frac{3b}{2}\log\frac{4e}{b}\right)
- \le128u b^{-2}L\le v:=2^{137}L^{21}.
-\end{equation}
-Indeed \(\log(4e/b)\le3L\), and the parentheses are at most \(8b^{-1}L\). We treat the upper side of the cutoff first.
-
-\subsection{Case 2: large permanent and Gaussian dilution}
-
-\begin{proposition}[Singular-safe permanent dilution]\label{prop:dilution}
-For any correlation matrix \(A=I+E\) and \(0<q<1\), writing \(s=1-q\),
-\begin{equation}\label{eq:dilution}
- \log P(q)\le\left(1-\frac{s}{4(1+Q^2)}\right)\log P
-                  +3s\log\frac{2e}{s}.
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-All Gaussian density calculations will be at \(0<t<1\), where \(C=I+tE\succeq(1-t)I\). Let \(X\) be a centered circular complex Gaussian with \(\EE X_i\overline X_j=C_{ij}\). Set \(F=\prod_i X_i\), \(R_i=(F/X_i)/\sqrt{P(t)}\) with polynomial quotients, and
-\[
- H_{ij}=\EE[\overline{R_i}R_j],\qquad d_i=1-H_{ii},\qquad D=\sum_i d_i.
-\]
-With this covariance convention, \(H_{ij}\) is the permanent with \emph{row \(j\)} and \emph{column \(i\)} deleted from \(C\), divided by \(P(t)\). Realize the \(X_i\) as unit forms on standard Gaussians. The single-form creation identity gives
-\[
- 1=\|X_iR_i\|^2=\|R_i\|^2+\|M_{X_i}^*R_i\|^2,
- \qquad d_i=\|M_{X_i}^*R_i\|^2\ge0 .
-\]
-Differentiate the homogeneous permanent in the direction \(tE=C-I\): the direction \(C\) contributes \(nP(t)\) and the direction \(I\) the sum of the complementary principal permanents. Consequently \(t(\log P(t))'=n-\tr H=D\).
-
-We need \(\|H\|_\op\le2+D\). If \(Hv=L_0 v\), \(\|v\|=1\), \(L_0>1\), put \(u_i=\sum_{j\ne i}v_j R_j\). This polynomial is divisible by \(X_i\); on that ideal division is contractive because \(\|X_i w\|\ge\|w\|\). Thus
-\[
- (L_0-H_{ii})|v_i|=|\langle R_i,u_i\rangle|
- =|\langle M_{X_i}^*R_i,u_i/X_i\rangle|
- \le\sqrt{d_i}\,\|u_i\|\le\sqrt{d_iL_0}.
-\]
-Indeed \(\|u_i\|^2=L_0-(2L_0-H_{ii})|v_i|^2\). Squaring and summing gives \((L_0-1)^2\le D L_0\), hence \(L_0\le2+D\).
-
-Let \(\mu_C\) be the Gaussian law and \(d\nu=|F|^2 d\mu_C/P(t)\); take \(d\nu_0=|F|^2d\mu_I\), already normalized. Twice integrating by parts gives
-\[
- \EE_\nu[XX^*]=C+CHC.
-\]
-Specifically, integration of \(X_i\) against a test polynomial inserts \(\sum_u C_{iu}\partial_{\bar X_u}\). Acting on \(\bar X_j |F|^2\) yields the \(C_{ij}\) term after normalization, and a term with \(\bar X_j F\overline{F/X_u}\). Integration of \(\bar X_j\) inserts \(\sum_v C_{vj}\partial_{X_v}\), giving \(\sum_{u,v}C_{iu}H_{uv}C_{vj}\). Also, applying the first integration to \(X_i(F/X_i)\bar F\) gives \(1=\sum_u C_{iu}H_{ui}\) for every \(i\), hence \(\tr(CH)=n\).
-
-The log density ratio of \(\nu\) to \(\nu_0\) is
-\(-\log P(t)-\log\det C+X^*(I-C^{-1})X\) almost everywhere. Relative entropy is nonnegative by \(x\log x\ge x-1\). Taking the \(\nu\)-mean thus gives
-\begin{align*}
- \log P(t)&\le-\log\det C+\tr\big[(I-C^{-1})(C+CHC)\big]\\
- &=-\log\det C+D+\tr((C-I)^2H),
-\end{align*}
-where \(\tr(C-I)=0\) and \(\tr((C-I)H)=n-\tr H=D\). For \(x\ge-t\),
-\[
- x-\log(1+x)\le4x^2\log\frac{e}{1-t}.
-\]
-On \(x\ge-1/2\), integrate \(x/(1+x)\) to bound the left side by \(x^2\); on \([-t,-1/2)\), use \(4x^2\ge1\) and \(-\log(1+x)\le-\log(1-t)\). Summing at trace zero bounds \(-\log\det C\) by \(4t^2Q^2\log(e/(1-t))\), and the remaining trace is at most \(t^2Q^2(2+D)\). We have proved
-\begin{equation}\label{eq:diff-dilution}
- \log P(t)\le6Q^2\log\frac{e}{1-t}+(1+Q^2)D .
-\end{equation}
-
-On \([q,(1+q)/2]=[q,q+s/2]\), \(f(t)=\log P(t)\) satisfies \(f(t)\ge f(q)\) and \(f'(t)=D/t\ge D\). Thus
-\[
- f'(t)\ge\frac{f(q)-6Q^2\log(2e/s)}{1+Q^2}.
-\]
-Integrate on that interval and use \(f(1)\ge f(q+s/2)\). With \(u_0=s/(2(1+Q^2))\), the result is
-\((1+u_0) f(q)\le\log P+6u_0Q^2\log(2e/s)\).
-Now \(1/(1+u_0)\le1-u_0/2\), \(\log P\ge0\), and \(6u_0Q^2\le3s\), proving~\eqref{eq:dilution}. No inverse or log determinant was taken at \(t=1\).
-\end{proof}
-
-By~\eqref{eq:col-extract} and~\eqref{eq:dilution} at \(q=1-b/2\),
-\[
- \log\frac{2I_\lambda(A)}{P}
- \le\log4+\log D_\lambda+\frac{3b}{2}\log\frac{4e}{b}
-       -\frac{b}{8(1+Q^2)}\log P .
-\]
-Thus \(\log P\ge V_{\rm cut}\), including equality, implies \(I_{\lambda^\pm}(A)\le2I_\lambda(A)\le P\).
-
-\subsection{Case 1: the symmetric color parameter and localization}
-
-For the rest of the section assume \(\log P<V_{\rm cut}\le v\). A Thoma parameter \(\omega=(\alpha,\beta)\) is a pair of nonincreasing nonnegative lists of total mass at most one, the remainder being dust. Denote by \(\Omega_{1/2}\) the parameters all of whose atoms are at most \(1/2\). Put
-\[
- p_1=1,\qquad p_k(\omega)=\sum_i\alpha_i^k+(-1)^{k-1}\sum_i\beta_i^k
- \quad(k\ge2),\qquad \Phi_\omega(\sigma)=\prod_{c\in{\rm cyc}(\sigma)}p_{|c|}(\omega).
-\]
-Only finite-group properties of this formula are required. Assign independent colors to the labels according to the masses, with every dust label private. On the block subgroup preserving the colors take the product of the signs on negative blocks and trivial characters on the other blocks, extended by zero off the subgroup. Its expectation is \(\Phi_\omega\): each nontrivial cycle must be monochromatic, and disjoint cycles use independent assignments. For each coloring the zero extension is a unit-vector coefficient on the identity copy of the induced representation. The expectation is central, so central averaging on irreducible blocks represents it as a probability mixture of normalized characters. Denote the weights at size \(s\) by \(M_s^\omega(\rho)\).
-
-The value \(Y_\omega(A)=x_{\Phi_\omega}(A)\) is consequently the mean of products of positive-block permanents and negative-block determinants. On a correlation matrix \(0\le Y_\omega(A)\le P\), by the block inequality and the determinant bound. For a diagram \(\rho\vdash s\), its parameter \(\omega_\rho\) has atoms
-\[
- \alpha_i=(\rho_i-i+1/2)/s,\qquad \beta_i=(\rho'_i-i+1/2)/s
- \quad (1\le i\le d(\rho)).
-\]
-The diagonal hooks partition the diagram, so the combined mass is one. For \(\rho=\lambda\) the lists coincide and \((h-1/2)/n\le1/2\), even when \(2h=n+1\). The union \(U_+\) of positive blocks has the same law as its complement. Dropping negative determinants and combining the other blocks gives \(Y_\lambda(A):=Y_{\omega_\lambda}(A)\le\EE P_{U_+}\). Pointwise,
-\[
- P_{U_+}+P_{U_+^c}\le1+P_{U_+}P_{U_+^c}\le1+P.
-\]
-Since \(Q>1/9\),~\eqref{eq:perm-floor} therefore gives
-\begin{equation}\label{eq:sym-gap}
- Y_\lambda(A)\le(1+P)/2,\qquad P-Y_\lambda(A)\ge(P-1)/2\ge P/434 .
-\end{equation}
-We next control the error of replacing the finite character by this color parameter.
-
-\begin{lemma}[Spectral localization]\label{lem:localize}
-Let \(0<\eta\le1/10\). Delete the indices \(T\) whose rows in \(E\) have squared Euclidean norm greater than
-\[
- s_0=\frac{\eta^2}{1000(1+\log P+8Q^2/\eta)} .
-\]
-Then \(|T|\le\lceil Q^2/s_0\rceil\), and \(U=T^c\) satisfies \(\|E_U\|_\op\le1+\eta\).
 \end{lemma}
 
 \begin{proof}
-The count follows by summation, and \(E_U\succeq-I\). Suppose \(E_U d=y d\) for a unit vector \(d\) and \(y>1+\eta\). By the row bound \(\|d\|_\infty^2\le s_0/y^2\le s_0\). Put
-\(C=I+(1-\eta/4)E_U\succeq(\eta/4)I\), \(B=I-C^{-1}\).
-The eigenvalue of \(B\) on \(d\) exceeds \(1/2+\eta/6\), since \((1-\eta/4)y>1+7\eta/10\) and \((7/10)/(2(2+7\eta/10))\ge1/6\). Also \(B_{ii}\le0\) by \(C_{ii}(C^{-1})_{ii}\ge1\), and
+We first establish the flag coefficient estimate, valid for arbitrary row lengths,
+\begin{equation}\label{eq:flag-schur}
+ f^\lambda I_\lambda(H)\le c_\lambda s_\lambda(H),
+ \qquad c_\lambda=\prod_{i=1}^h\frac{\lambda_i!}{\lambda_i^{\lambda_i}} .
+\end{equation}
+Let \(u_1,\ldots,u_n\) be a Haar orthonormal frame in \(\CC^n\) and
+\(U_k=[u_1,\ldots,u_k]\). The Schur flag identity is
 \[
- \tr B=-\tr((C-I)^2 C^{-1})\ge-4Q^2/\eta
+ \frac{s_\lambda(H)}{s_\lambda(1^n)}
+ =\EE\prod_{j=1}^{\lambda_1}
+       \det\bigl(U_{\lambda_j'}^* H U_{\lambda_j'}\bigr).
 \]
-by trace zero of \(C-I\).
+Indeed the product is the matrix coefficient on the unit highest-weight vector formed by tensoring the prefix wedges
+\(u_1\wedge\cdots\wedge u_{\lambda_j'}\). Its unitary span affords the Schur module of highest weight \(\lambda\). Haar averaging its rank-one projection divides the identity on that module by its dimension.
 
-Use independent base coordinates of density \(\pi^{-1}|w|^2e^{-|w|^2}\) on \(\CC\). The Gaussian permanent formula gives \(\per C=(\det C)^{-1}\EE e^{w^*Bw}\) for their joint vector. For one coordinate, tilt this density by \(e^{2\RePart(\bar a w)}\) and normalize. Shifting the Gaussian gives log normalizer \(x+\log(1+x)\), \(x=|a|^2\); differentiating in \(\bar a\) and then \(a\) gives mean \(m=a(1+(1+x)^{-1})\) and variance \(\EE|w-m|^2=1+(1+x)^{-2}\le2\). Every mean on the ray is attained by continuity from zero to infinity. The entropy of the tilt relative to the base is at most
-\[
- 2\RePart(\bar a m)-2|a|^2+|a|^4/2
- \le |m|^2/2+|m|^4/2
-\]
-by \(\log(1+x)\ge x-x^2/2\), completing the square, and \(|a|\le|m|\).
+Choose \(v_i\) with Gram matrix \(H\) and insert
+\(\sum_i x_i v_iv_i^*\) in the flag identity. At \(x=\mathbf1\) its eigenvalues are those of \(H\). The squarefree coefficient in its Schur polynomial is \(f^\lambda I_\lambda(H)\). For instance, in the permutation trace formula for \(s_\lambda\), assigning the \(n\) different labels to the trace cycles gives exactly \(\sum_\sigma\chi^\lambda(\sigma)H[\sigma]\). It suffices to bound the squarefree coefficient of each flag integrand \(G(x)\) by \(c_\lambda G(\mathbf1)\).
 
-Choose the product tilt with mean vector \(m=d\sqrt{\eta/32}/\|d\|_\infty\). Jensen after change of measure bounds \(\log\EE e^{w^*Bw}\) below by the tilted mean of \(w^*Bw\) minus the entropy cost. The variance contribution is at least \(2\tr B\), since the coordinates are independent and \(B_{ii}\le0\). Since \(\|m\|_\infty^2=\eta/32\), we obtain
+By Cauchy--Binet each column factor of \(G\) is a generating polynomial for subsets of its prescribed cardinality, with nonnegative coefficients. After normalizing the factors at \(\mathbf1\), the squarefree fraction is the probability that independently chosen column subsets are disjoint. A useful scaling must equalize their total coordinate marginals. Such a scaling can approach a boundary, so we give the limiting argument.
+
+Suppose the squarefree coefficient is \(c>0\). Minimize
 \[
- \log P\ge\log\per C
- \ge(1/6-1/64)\eta\|m\|^2-8Q^2/\eta
- \ge\frac{\eta^2}{256\|d\|_\infty^2}-8Q^2/\eta .
+ g(y)+\varepsilon\|y\|^2,\qquad
+ g(y)=\log G(e^{y_1},\ldots,e^{y_n})-\sum_i y_i .
 \]
-Here we used \(-\log\det C\ge0\) and monotonicity of the permanent under dilution and inclusion. The last bound contradicts \(\|d\|_\infty^2\le s_0\).
+Since \(g\ge\log c\), a minimizer \(y_\varepsilon\) exists and satisfies
+\[
+ \varepsilon\|y_\varepsilon\|^2\le g(0)-\log c,\qquad
+ \|\nabla g(y_\varepsilon)\|=2\varepsilon\|y_\varepsilon\|
+        \longrightarrow0 .
+\]
+Also \(g(y_\varepsilon)\le g(0)\), so the squarefree fraction increases under this coordinate scaling. Each coordinate's total inclusion marginal in the scaled factors is \(1+o(1)\).
+
+Orthogonalize the nested flag rows after scaling. This multiplies each prefix determinant polynomial by a constant and preserves its subset distribution. Expose the first column subset \(S\), of size \(h\), and let \(b_i\) be the squared mass on \(S\) of orthonormal row \(i\). The coordinate marginals of a prefix determinant distribution are the diagonal entries of its row-space projection, by differentiating its generating determinant. Hence
+\(\sum_i\lambda_i b_i=h+o(1)\), uniformly in \(S\).
+For each remaining column the probability of avoiding \(S\) is the determinant of its row Gram matrix restricted to \(S^c\). Hadamard's inequality bounds the product of these probabilities by
+\(\prod_i(1-b_i)^{\lambda_i-1}\).
+The logarithmic tangent at \(1/\lambda_i\) gives
+\[
+ (\lambda_i-1)\log(1-b_i)
+ \le(\lambda_i-1)\log(1-1/\lambda_i)+1-\lambda_i b_i .
+\]
+For \(\lambda_i=1\) this reads \(0\le1-b_i\). The summed linear remainder is \(o(1)\).
+
+Conditional on avoidance, the remaining factors form the restricted flag on \(S^c\), with one cell deleted from each row. A deficient restricted flag has zero contribution. Induction on the number of columns bounds the conditional squarefree fraction by \(c_{\lambda-(1^h)}\). Letting \(\varepsilon\downarrow0\) gives \eqref{eq:flag-schur}, since row by row
+\[
+ (1-1/k)^{k-1}\frac{(k-1)!}{(k-1)^{k-1}}
+       =\frac{k!}{k^k}
+\]
+with the usual empty-factor convention. Zero squarefree coefficients satisfy the inequality directly. This proof of the flag estimate also covers singular \(H\) \cite{WuPeng2026SeventeenMillion}.
+
+The hook-content and hook-length formulas give
+\(s_\lambda(1^n)/f^\lambda=\prod_{(i,j)\in\lambda}(n+j-i)/n!\).
+Opposite contents pair to \((n+c)(n-c)\le n^2\). Using
+\(\log k!\le(k+\tfrac12)\log k-k+1\) and
+\(\log n!\ge n\log n-n\), followed by Jensen on the \(h\) row lengths, gives
+\[
+ \frac{c_\lambda s_\lambda(1^n)}{f^\lambda}
+ \le c_\lambda\frac{n^n}{n!}
+ \le \exp\!\left(h+\tfrac12\sum_i\log\lambda_i\right)
+ \le e^{nB(b)}.
+\]
+
+Hadamard bounds the normalized Schur flag integral by
+\(\EE\prod_i(u_i^*Hu_i)^{\lambda_i}\).
+Conditional on the preceding columns, \(u_i\) is uniform on the unit sphere of a space of dimension \(m_i=n-i+1\). For every integer \(l\ge1\),
+\[
+ \EE\bigl[(u_i^*Hu_i)^l\mid u_1,\ldots,u_{i-1}\bigr]
+ \le\frac{\prod_{j=0}^{l-1}(\tr H+jM)}
+          {\prod_{j=0}^{l-1}(m_i+j)}.
+\]
+In fact the residual compression \(H_i\) has
+\(\tr H_i^k\le M^{k-1}\tr H\). The Gaussian moment generating function
+\(\det(I-zH_i)^{-1}\) is therefore bounded coefficientwise by
+\((1-Mz)^{-\tr H/M}\). Division by the independent radial moment of a standard complex Gaussian gives the displayed inequality. The case \(M=0\) is immediate.
+
+For \(l=\lambda_i\), arithmetic--geometric mean on the numerator bounds this row moment by \((y_i/(1-b))^{\lambda_i}\), where
+\(y_i=a+\lambda_iM/(2n)\). Integrate successively and use self-conjugacy once more:
+\[
+ \left(\prod_i y_i^{2\lambda_i}\right)^{1/n}
+ =\left(\prod_{(i,j)\in\lambda}y_i y_j\right)^{1/n}
+ \le\frac1n\sum_{(i,j)\in\lambda}y_i y_j .
+\]
+In this last average the linear term uses
+\(\sum_i\lambda_i^2\le nh\), and the quadratic term uses
+\(\sum_{(i,j)\in\lambda}\lambda_i\lambda_j\le n^2\).
+Together with the flag prefactor these give \eqref{eq:spectral-pairing}.
+
+For \eqref{eq:backward-haar}, Hadamard and \(1+x\le e^x\) leave the expectation of
+\(\exp(\sum_i\lambda_i u_i^*Ru_i)\). The residual compression \(R_i\) has trace
+\(-\sum_{j<i}u_j^*Ru_j\), because \(\tr R=0\). Thus its linear contribution changes the coefficients of earlier columns. Integrating backwards retains this cancellation.
+
+Write \(S_i\) for the amount already subtracted from each of the first \(i\) coefficients and \(s_i=\lambda_i-S_i\). At step \(i\), Jensen's inequality in the squared Gaussian radius, of mean \(m_i\), gives
+\[
+ \EE\bigl[e^{s_i u_i^*Ru_i}\mid u_1,\ldots,u_{i-1}\bigr]
+       \le\det(I-s_iR_i/m_i)^{-1}.
+\]
+The linear part of its logarithm is \(s_i\tr R_i/m_i\). Consequently
+\[
+ S_h=0,\qquad S_{i-1}=S_i+\frac{s_i}{n-i+1},\qquad
+ S_i=\frac{\sum_{j>i}\lambda_j}{n-i},\qquad
+ s_i=\lambda_i-\frac{\sum_{j>i}\lambda_j}{n-i}.
+\]
+These identities follow by backward induction. Decreasing row lengths give \(0\le s_i\le\lambda_i\), so
+\(\|s_iR_i/m_i\|_{\op}\le\rho<1\), justifying the Gaussian integral also for an indefinite compression. Its logarithmic cost beyond the linear term is at most
+\(s_i^2F^2/(2m_i^2(1-\rho))\), by the logarithmic series. Finally
+\[
+ \sum_i\frac{s_i^2}{m_i^2}
+ \le\frac{\sum_i\lambda_i^2}{(n-h)^2}
+ \le\frac{b}{(1-b)^2}.
+\]
+This proves \eqref{eq:backward-haar}.
 \end{proof}
 
-\subsection{An effective degree bound}
+\subsection{Fixed points, diagonal scaling, and determinant thinning}
 
-Fix
+Put
 \[
- \theta=2^{-14},\quad J=1/\theta,\quad p=1/(1-\theta),\quad
- \eta=\theta/4,\quad \delta=\theta/128,\quad e_0=n^{-2}.
+ N=10^{11},\qquad v=(n/N)^{1/18},\qquad K=37v,\qquad
+ x=F/\sqrt n,\qquad s=1750,\qquad b_*=(sv^2)^{-1}.
 \]
-Use \(T,U\) from Lemma~\ref{lem:localize}. The numerical envelopes used below are
-\begin{equation}\label{eq:local-envelopes}
- |T|\le w:=2^{272}L^{35}\le n/2,\qquad
- R:=\lceil Q^2/\delta^2\rceil\le R_*:=2^{133}L^{14},\qquad e_0\le\delta .
-\end{equation}
-We give the endpoint and monotonicity checks together at the end of the section.
-
-Let \(\varphi\) be \(r_\lambda\) or \(\Phi_\omega\) for any \(\omega\in\Omega_{1/2}\), and fix \(|z|\le1+\theta\). Put \(X=I+zE\) and, in the decomposition \(U\cup T\), let
-\[
- G=|I+zE_U|+e_0 I,\qquad D_*=G\oplus n^6 I_T .
-\]
-In the two-copy matrix with diagonal blocks \(D_*,D_*\) and cross block \(X\), the principal pair on the two copies of \(U\) is at least \(e_0I\) by normality. The principal pair on the two copies of \(T\) is at least \((n^6-3n)I\), since \(\|E\|_\op\le n\) by the correlation trace. The coupling between the pairs has norm at most \(2n\), since it has only cross-copy blocks from \(zE\) and its adjoint. As \(4n^2/(n^6-3n)\le e_0\), the Schur complement is positive semidefinite. Polar contraction thus gives
-\[
- |x_\varphi(X)|\le x_\varphi(D_*)=n^{6|T|}x_{\varphi\downarrow S_U}(G);
-\]
-every letter of \(T\) is fixed in this last evaluation. In the eigenbasis of \(E_U\), factor \(G=D_1D_2\), with \(D_1=G\) on \(|y|\le\delta\), \(I\) elsewhere, and \(D_2\) complementary. State H\"older gives
-\[
- x_{\varphi\downarrow S_U}(G)\le
- x_{\varphi\downarrow S_U}(D_1^J)^{1/J}\,
- x_{\varphi\downarrow S_U}(D_2^p)^{1/p}.
-\]
-
-\paragraph{Small spectrum.}
-Write \(H_1=D_1^J-I\). On \(|y|\le\delta\), put \(d_y=|1+zy|-1+e_0\). Then
-\[
- |d_y|\le2|y|+e_0,\qquad J|d_y|\le3/128,\qquad
- d_y\le\RePart(zy)+4y^2+e_0.
-\]
-The last inequality follows from the tangent bound for the square root. The binomial expansion, majorized beyond degree one by the exponential series, gives \(|(1+d_y)^J-1-Jd_y|\le J^2d_y^2\). In particular,
-\[
- \|H_1\|_\op\le 6/128<1/8,\quad
- \|H_1\|_F^2\le32J^2(1+Q^2),\quad
- \tr H_1\le512J^2(1+Q^2).
-\]
-Indeed the squared norm sums at most \(4J^2(8y^2+2e_0^2)\) per eigenvalue. For the trace, \(\tr E_U=0\) gives \(|\sum_{|y|\le\delta}y|\le Q^2/\delta\) by summation on the complementary spectrum. The \(Q^2\) coefficient is at most \(2J/\delta+4J+8J^2\); the additive cost is at most \(Jn e_0+2J^2 n e_0^2\). These imply the displayed bounds since \(\delta=1/(128J)\).
-
-A cycle estimate using entrywise absolute values would lose this operator-norm control: a symmetric orthogonal matrix with entries \(\pm1/\sqrt{N}\), for instance a normalized Walsh matrix, has entrywise modulus of norm \(\sqrt N\). We need to eliminate repeated vertices without making that replacement. Independent complex phases do this inside an inverse determinant, where the terms after the linear trace can be charged to a squared Hilbert--Schmidt norm.
-
-Take the independent \(Z_i=2e^{it_i}\) of angular density \((1+\cos t_i)/(2\pi)\) and write \(Z=\diag(Z_i)\). We claim
-\begin{equation}\label{eq:det-sieve}
- \EE_Z\det(I-ZH_1)^{-1}=\per(I+H_1).
-\end{equation}
-For fixed \(M=ZH_1\), \(\|M\|_\op\le1/4\), and a standard complex Gaussian \(g\) satisfies
-\(\EE_g e^{g^*Mg}=\det(I-M)^{-1}\). To verify this for the possibly nonnormal \(M\), triangularize it by unitary Schur decomposition and expand one homogeneous degree at a time. Balanced Gaussian monomials of the upper triangular matrix use only diagonal entries: every directed index edge is weakly increasing, and balance forces all increments to vanish. Integrating gives the same series as for the diagonal matrix, hence the product of the scalar inverse factors. The exponential partial sums are dominated by \(e^{\|g\|^2/4}\), which is integrable. Alternatively averaging \(Z\) first, the row expansion is absolutely dominated after summation by
-\(\exp(2\sum_i |g_i||(H_1g)_i|)\le e^{\|g\|^2/4}\). Since \(\EE Z_i^a=0\) for \(a\ge2\) and \(\EE Z_i=1\), only squarefree row products survive. Matching the Gaussian factors on a subset \(S\) gives \(\per H_1[S]\); summing over \(S\) gives~\eqref{eq:det-sieve}.
-
-In the convergent series \(\sum_{k\ge1}\tr(M^k)/k\) for the log of the inverse determinant, the tail from \(k=2\) has modulus at most
-\[
- \frac{\|M\|_F^2}{2(1-1/4)}\le3\|H_1\|_F^2,
-\]
-by two Hilbert--Schmidt factors in each trace. The linear term is \(\sum_i Z_i(H_1)_{ii}\) with real diagonal coefficients. For real \(|a|\le1/8\), \(e^x\le1+x+x^2\) at \(|x|\le1/4\) gives \(\EE e^{a\RePart Z_i}\le e^{a+4a^2}\). Bounding the expected determinant modulus using these independent diagonal tilts proves
-\[
- \log\per(I+H_1)\le\tr H_1+7\|H_1\|_F^2.
-\]
-Ordinary dominance applies to the normalized restriction mixture on the \emph{positive definite} matrix \(I+H_1=D_1^J\), since \(|U|\ge n/2\ge16{,}810{,}000\). Consequently
-\begin{equation}\label{eq:small-spectral-cost}
- J^{-1}\log x_{\varphi\downarrow S_U}(D_1^J)\le 2^{10}J(1+Q^2).
+Assume \(n\ge N\). The scale \(K\) in \eqref{eq:adaptive-scale} is admissible since
+\(37>(159/125)(\log N+3.271)\), \(37>18(159/125)\), and
+\(\log v\le v-1\). Use the resulting \(D,R,C,F,S\).
+Both split functions are nonnegative and have mean \(I_\lambda(A)\). If \(2I_\lambda(A)\le P\), dominance follows at once. In the remaining case \eqref{eq:adaptive-scale} and monotonicity give
+\begin{equation}\label{eq:scaled-alternative}
+ 2I_\lambda(C)>\exp\!\left(\frac{3F^2}{25K}\right).
 \end{equation}
 
-\paragraph{Large spectrum.}
-Put \(H=D_2^p-I\), a Hermitian matrix not assumed positive. Its rank \(r\le R\) by counting the eigenvalues \(|y|>\delta\). Its spectrum is bounded below by \(-1\), and \(G\le(2+7\theta/4)I\) by localization and \(e_0\le\theta/4\). Since \(e^{3/4}\ge1+3/4+(3/4)^2/2>2+7\theta/4\) and \(p-1\le1.01\theta\),
-\[
- (2+7\theta/4)^p\le(2+7\theta/4)(1+0.8\theta)\le2+4\theta ;
-\]
-in the first inequality use \(e^x\le(1-x)^{-1}\) at \(x=(3/4)(1.01)\theta\). Hence \(\|H\|_\op\le1+4\theta\).
+The exact scaled argument of the split correction has a nonconstant diagonal. Its exceptional support permits us to reduce every diagonal entry by the same factor, at a cost of at most \(n\). This makes the trace of its absolute value small enough for \eqref{eq:spectral-pairing}.
 
-Expand \(I+H\) by subsets:
-\[
- x_{\varphi\downarrow S_U}(I+H)
- =\sum_{j=0}^{|U|}\sum_{\nu\vdash j}w_\nu
-        \sum_{\substack{S\subseteq U\\|S|=j}} x_\nu(H_S).
-\]
-Here \(w_\nu\) are the normalized restriction weights at size \(j\). By centrality and transitivity of restriction,
-\[
- (\varphi\downarrow S_U)\downarrow S_j=\varphi\downarrow S_j
-\]
-after relabeling. In particular we may estimate these weights using all \(n\) original letters.
-
-Suppose \(\ell(\nu)\le r\). In a row-by-row standard tableau of shape \(\nu\), choose
-\[
- a=\min\!\left(\sum_i\lfloor\nu_i/2\rfloor,\lfloor n/8\rfloor\right)
- \ge j/8-r-1
-\]
-disjoint pairs of consecutive labels in rows, using \(\sum_i\lfloor\nu_i/2\rfloor\ge(j-r)/2\). The simultaneous trivial projection for their swaps fixes the tableau vector, so its \(\varphi\)-trace is at least \(w_\nu/f^\nu\). For the color model, expanding the commuting projections gives exactly \(((1+p_2)/2)^a\le(3/4)^a\), since \(p_2\le1/2\). In the finite case impose one projection at a time in \([\lambda]\). Its predecessors commute with permutations of the residual letters; on their common range, if nonzero, the normalized trace restricts to a character mixture there. By branching its shapes are subshapes of \(\lambda\), and the residual size is \(s\ge n-2\lfloor n/8\rfloor\ge3n/4\). By~\eqref{eq:transp-bound} the next transposition has normalized trace at most \((h-1)/(s-1)\le3/4\), using \(h-1\le(n-1)/2\) and \(n\ge8\). At most \(7/8\) of the trace is retained. Thus in both cases
-\[
- \frac{w_\nu}{f^\nu}\le e^{-a/8}\le e^{-j/1024+r+1}.
-\]
-This conditioning takes place before any loss of letters to the exceptional set \(T\).
-
-Apply~\eqref{eq:rank-trace} to the subset sum, which therefore needs no further binomial factor. Write \(\eta_0=1/2048\); then \((1+4\theta)e^{-1/1024}\le e^{-\eta_0}\). Using~\eqref{eq:weyl-mult} and dropping the ordering of the row lengths, we obtain
-\begin{align}
- x_{\varphi\downarrow S_U}(I+H)
- &\le e^{r+1}\prod_{a=1}^r
-       \sum_{k\ge0}e^{-\eta_0 k}\binom{k+r-a}{r-a} \notag\\
- &=e^{r+1}(1-e^{-\eta_0})^{-r(r+1)/2}
- \le e^{16(r+1)^2} .\label{eq:large-spectral-cost}
-\end{align}
-The last step uses \(1-e^{-1/2048}\ge1/4096\); the empty product covers \(r=0\). In particular the multiplicity cost contains no factor \(\log n\).
-
-Combining the mixed completion, H\"older,~\eqref{eq:small-spectral-cost}, and~\eqref{eq:large-spectral-cost}, uniformly for the two kinds of \(\varphi\), gives
-\begin{equation}\label{eq:circle-bound}
- \log|x_\varphi(I+zE)|
- \le6wL+2^{10}J(1+u)+16(R+1)^2
- \le V:=2^{276}L^{36}\qquad(|z|\le1+\theta).
-\end{equation}
-Set \(m_0=2^{292}L^{36}\), \(m=\lceil m_0\rceil\). Cauchy's coefficient inequality on this circle gives
-\begin{equation}\label{eq:effective-tail}
- \sum_{k>m}|[z^k]x_\varphi(I+zE)|
- \le \theta^{-1} e^{V-m\theta/2}\le n^{-5}.
-\end{equation}
-Here \(\log(1+\theta)\ge\theta/2\), \(m_0\theta/2=2V\), and \(V\ge5\log n+\log(1/\theta)\).
-
-\subsection{Polynomial inversion on the restricted Thoma simplex}
-
-Termwise comparison of character values need not control a polynomial in the sup norm: \(T_l(2p_2)\) is bounded by one on \(\Omega_{1/2}\), yet its leading coefficient in \(p_2\) grows exponentially with \(l\). Moreover, the diagram sampled from a color parameter in \(\Omega_{1/2}\) can lie outside that set; even a single positive color of mass \(1/2\) can receive every label. We control the excursion by radial extrapolation, then estimate the whole averaging operator rather than its coefficients. Its dependence on reciprocal size is polynomial, allowing differentiation from estimates on a reciprocal-integer mesh.
-
-Let \(\Fcal_m\) be the complex space spanned by products of \(p_2,\ldots,p_m\) of total weight at most \(m\), where \(p_k\) has weight \(k\); include the constant one. Give it the norm \(\|g\|=\sup_{\Omega_{1/2}}|g|\). The coordinates are algebraically independent: on \(m-1\) distinct small positive atoms with dust, the Jacobian of \(p_2,\ldots,p_m\) is a Vandermonde matrix up to nonzero row and column factors. Its image contains an open set. Thus the polynomial is unambiguous also at parameters outside the norm domain. For \(n\ge m\), let \(g^{[n]}(\lambda)\) replace each monomial by \(r_\lambda\) on the indicated disjoint cycles, padding by fixed points. Define
-\[
- (B_s g)(\omega)=\sum_{\rho\vdash s}M_s^\omega(\rho)\,g(\omega_\rho).
-\]
-
-\begin{proposition}[Filtered inversion]\label{prop:inversion}
-For \(m\ge1\), \(s\ge m\), \(B_s\) acts on \(\Fcal_m\) and is a polynomial of degree at most \(m\) in \(1/s\) with constant term \(I\). It satisfies
-\begin{equation}\label{eq:exact-symbol}
- (B_n g)^{[n]}(\lambda)=g(\omega_\lambda)\qquad(n\ge m).
-\end{equation}
-Put \(u_m=m+1\), \(M=64u_m^5\). For \(n\ge M\) and \(d=2^{15}u_m^7/n<1\),
-\begin{equation}\label{eq:inv-bound}
- \|B_n-I\|\le d,\qquad \|B_n^{-1}-I\|\le\frac{d}{1-d}.
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-\emph{Filtration and the exact symbol.}
-Summing along each diagonal hook telescopes, giving
-\[
- s^k p_k(\omega_\rho)=
- \sum_{\square\in\rho}\big[(c(\square)+1/2)^k-(c(\square)-1/2)^k\big].
-\]
-Indeed the endpoints are the positive modified arm and the negative modified leg. By the tableau spectrum this is the scalar of the central element
-\(\sum_{i=1}^s[(J_i+1/2)^k-(J_i-1/2)^k]\): its action is scalar on every irreducible. For a product of weight \(d_0\), expand the corresponding product of central elements, divided by \(s^{d_0}\). Record all equalities and the relative order of labels in the star transpositions, counting each center even in a zeroth power of \(J_i\). There are at most \(d_0\) distinct labels, since the polynomial for a \(k\)-factor has degree \(k-1\) in \(J_i\). Each pattern on \(l\) labels contributes \(\binom{s}{l}/s^{d_0}\) times its coefficient and the normalized trace of the resulting permutation. Under \(\Phi_\omega\) that trace is a cycle monomial of weight at most \(l\). The multiplier is a polynomial in \(1/s\) of degree at most \(d_0\).
-
-A constant term can only arise for \(l=d_0\). Then all factors use the leading \(kJ_i^{k-1}\), on disjoint \(k\)-sets with distinct leaves. The center must be the largest label in its set and the \((k-1)!\) leaf orders produce \(k\)-cycles. The coefficient \(k(k-1)!=k!\) cancels the denominator for allocating each unordered set. Thus this part has multiplier \((s)_{d_0}/s^{d_0}\) on the original cycle monomial, proving the assertion at \(1/s=0\); weight zero is immediate. Using the finite trace \(r_\lambda\) in exactly the same pattern expansion evaluates the central product on \([\lambda]\), giving~\eqref{eq:exact-symbol}.
-
-\smallskip
-\noindent\emph{Excursions of the first row and column.}
-At \(\omega\in\Omega_{1/2}\), \(|p_k|\le2^{1-k}\), so on \(S_l\),
-\(|\Phi_\omega(\sigma)|\le2^{\#\mathrm{cyc}(\sigma)-l}\) including fixed cycles. The average of this bound is \((l+1)2^{-l}\): inserting the largest label either adds a singleton or inserts it at one of \(l-1\) positions, giving \(\sum_{\sigma\in S_l}2^{\#\mathrm{cyc}(\sigma)}=(l+1)!\). Thus the expected normalized traces of both the trivial and the sign \(S_l\)-projection under \(M_s^\omega\) are at most \((l+1)2^{-l}\).
-
-In a diagram of first row length \(k\ge l\), the central average of the trivial projections over \(l\)-subsets has scalar at least \(\binom{k}{l}/\binom{s}{l}\): test it on the unit row-tableau vector fixed by permutations of the \(k\) row labels, retaining only subsets in that row. The column-tableau sign vector gives the corresponding lower bound for a first column. If a first atom of \(\omega_\rho\) exceeds \(1/2+z\), the corresponding length exceeds \(s(1/2+z)\); for \(l/s\le z/2\) the binomial ratio is at least \((1/2+z-l/s)^l\). Comparison of the expected traces and a union bound now give
-\begin{equation}\label{eq:atom-tail}
- \PP_{M_s^\omega}\!\left\{\max(\alpha_1(\omega_\rho),\beta_1(\omega_\rho))>1/2+z\right\}
- \le 2(l+1)(1+z)^{-l}.
+In detail, put \(\Lambda=D^{-1}\). Then
+\(A=D^{1/2}(R+\Lambda)D^{1/2}\), and replacing \(\Lambda\) by
+\(\Lambda/n\) multiplies each exceptional monomial by \(n^{-\ell}\), where \(\ell\in\{0,1\}\) is the number of fixed points. For \(Z=R+\Lambda/n\) and \(H=|Z|\), the Hermitian tensor inequality
+\(-|Z|^{\otimes n}\preceq Z^{\otimes n}\preceq |Z|^{\otimes n}\)
+bounds the half-difference of the split states in modulus by \(I_\lambda(H)\). Diagonal congruence contributes \(e^S\le P\). The trace-norm triangle inequality and \(\tr|R|\le\sqrt n F\) now give
+\begin{equation}\label{eq:scaled-polar}
+ \frac{|\Delta_\lambda(A)|}{P}\le n I_\lambda(H),\qquad
+ a=\frac{\tr H}{n}\le x+\frac1n,\qquad
+ M=\|H\|_{\op}\le37v+\frac1n\le38v .
 \end{equation}
 
-\smallskip
-\noindent\emph{Radial norm control.}
-Assume \(\|g\|\le1\). At a parameter \(\omega'\) of maximum mass \(a>1/2\), \(g(t\omega')\), with both lists scaled by \(t\), has degree at most \(m\) in \(t\) and modulus at most one on \([0,1/(2a)]\). The point \(t=1\) transforms to \(4a-1\) under affine rescaling to \([-1,1]\). Hence
-\[
- |g(\omega')|\le T_m(4a-1)\le \exp\!\left(m\sqrt{8(a-1/2)}\right).
-\]
-For the first inequality, a real polynomial bounded by one on the interval cannot exceed the Chebyshev modulus at the outside point: scale it down to match \(T_m\) there, obtaining \(m\) additional roots of the difference between successive extrema. For a complex polynomial rotate its outside value to be real and take the real part on the real line. The exponential bound follows from \(T_m(\cosh t)=\cosh(mt)\) and \(\cosh t\ge1+t^2/2\).
+For wider diagrams the first column supplies additional control of \(x\). Since \(2h-1\le n\), we have \(n-h\ge(n-1)/2\ge n_1\). By \eqref{eq:col-extract} and \(2I_\lambda(A)>P\),
+\(\EE_{|T|=h}\det A[T]>1/(2D_\lambda)\).
+A Bernoulli-\(b\) subset has mean principal determinant
+\(\det(I+bE)\), by determinant multilinearity. Its size distribution has a mode at \(h=nb\), of mass at least \(1/(n+1)\).
 
-Take \(z=u_m^{-2}\), \(l=32u_m^3\), so \(s\ge M\) ensures \(l/s\le z/2\). On the event \(a\le1/2+z\) the norm cost is at most \(e^3<32\), including \(a\le1/2\). On the other event the cost is at most \(e^{2m}\), and~\eqref{eq:atom-tail} bounds its probability by \(2(l+1)e^{-16u_m}\), since \(\log(1+z)\ge z/2\). The product is at most one: \((14u_m)^3/6\ge2(l+1)\) and \(16u_m-2m\ge14u_m\). Thus
-\begin{equation}\label{eq:integer-operator-bound}
- \|B_sg\|\le33\qquad\text{at every integer }s\ge M.
+To transfer this bound to \(R\), put \(L=D^{-1/2}\) and
+\(G=I+bE=(1-b)I+bA\). Independently retain coordinate \(i\) in \(U\) with probability \(L_{ii}^2\). Expanding in principal minors gives
+\(\det(I-L^2+LGL)=\EE\det G[U]\). Each added unit Gram vector multiplies squared volume by at most one, so every principal determinant of \(G\) is at least \(\det G\). For \(T_0=\log(2(n+1))\) we obtain
+\begin{equation}\label{eq:determinant-thinning}
+ \begin{aligned}
+ \det(I+bR)&=\EE\det G[U]\ge\det(I+bE)
+             >\frac1{2(n+1)D_\lambda},\\
+ x^2&\le\frac{2(1+bK)}{nb^2}\bigl(T_0+\log D_\lambda\bigr).
+ \end{aligned}
+\end{equation}
+For the second line, \(R\succeq-I\), so all eigenvalues \(z\) of \(bR\) exceed \(-1\). Integration of \(t/(1+t)\) gives
+\(z-\log(1+z)\ge z^2/(2(1+\max(z,0)))\).
+Sum over the eigenvalues and use \(\tr R=0\).
+
+The elementary column bound gives
+\(\log D_\lambda\le(1+\log n)/b\). For the middle range of widths the cells below the Durfee square give a sharper estimate. If \(d\) is the Durfee rank and \(b\ge b_*\), then
+\[
+ \frac dh\le\frac1{b\sqrt n}
+ \le\frac{s}{\sqrt N\,v^7}<\frac1{100}.
+\]
+The first \(d\) factors in \(\log D_\lambda\) cost at most \(n/(h-d)\). Below row \(d\) there are exactly \((n-d^2)/2\) cells, by transposition. Set \(H_0=h-d\), \(m=n/(2H_0)\). In the remaining logarithms take tangents in the numerators \(\lambda_i-1\) at \(m\). The slopes \(1/(h-i+1+m)\) increase down the diagram while the numerators decrease and have mean at most \(m\). Hence the summed linear remainder is nonpositive. The remaining cost is at most
+\[
+ \sum_{j=1}^{H_0}\log(1+m/j)
+ \le\int_0^{H_0}\log(1+m/t)\,dt
+ \le m\bigl[1+\log(1+H_0/m)\bigr].
+\]
+Since \(n/(h-d)=2m\) and \(H_0/m\le2nb^2\), this gives
+\begin{equation}\label{eq:tangent-dimension}
+ \log D_\lambda\le\frac{100}{99}\,
+       \frac{3+\log(1+2nb^2)}{2b}
+ \qquad(b\ge b_*).
 \end{equation}
 
-\smallskip
-\noindent\emph{From the reciprocal mesh to a derivative.}
-Fix \(\omega\in\Omega_{1/2}\) and write \((B_sg)(\omega)=Q_0(1/s)\), with \(S=\sup_{[0,1/M]}|Q_0|\). For any complex polynomial \(Q_1\) of degree at most \(m\) on \([-1,1]\), interpolate at the descending Chebyshev--Lobatto nodes \(x_i=\cos(i\pi/m)\). The Lagrange polynomials \(L_i\) have \(L_i'(1)\) of sign \((-1)^i\): for \(i>0\) differentiate the vanishing factor \(x-1\), leaving positive numerator and denominator sign \((-1)^i\); for \(i=0\) the derivative is \(\sum_{j>0}(1-x_j)^{-1}>0\). As \(T_m(x_i)=(-1)^i\), interpolation gives
+\subsection{The three width intervals}
+
+We give rational bounds for the three quantities entering
+\eqref{eq:spectral-pairing}. The small-width estimate uses the backward frame integral. The other two ranges use determinant thinning, with the refined dimension bound needed only for the middle energy estimate. The bounds are
+\begin{equation}\label{eq:width-envelopes}
+\begin{array}{@{}lccc@{}}
+ \toprule
+ \text{Width} & x^2\ \text{at most}
+              & bMx\ \text{at most} & W(b)\ \text{at most}\\
+ \midrule
+ 0<b\le b_*                & 93/100 & 38/1750 & 101/100\\
+ b_*<b\le1/100             & 5/6    & 1/25    & 21/20\\
+ 1/100<b\le51/100          & 1/500  & 3/200   & 5\\
+ \bottomrule
+\end{array}
+\end{equation}
+They cover all possible widths because \(b\le(n+1)/(2n)\).
+Throughout, \(1+\log n\le27v\) and \(T_0\le27v\), using
+\(1+\log N<27\) and \(18\log v\le18(v-1)\).
+
+For \(b\le b_*\), monotonicity of \(B\) and \(\log s<15/2\) give
 \[
- |Q_1'(1)|\le\|Q_1\|_{\infty,[-1,1]}\sum_i|L_i'(1)|
- =T_m'(1)\|Q_1\|_{\infty,[-1,1]}=m^2\|Q_1\|_{\infty,[-1,1]} .
+ vB(b)\le\frac{19/4+\log v}{sv}\le\frac{19}{4s}.
 \]
-The opposite endpoint follows by reflection. At any \(x\in[0,1/M]\) use the subinterval from \(x\) to the farther endpoint, of length at least \(1/(2M)\), to get
+Also \(\rho\le37/(s-1)\), so
+\(1/(2(1-b)^2(1-\rho))\le13/25\).
+Taking logarithms in \eqref{eq:scaled-alternative} and using
+\eqref{eq:backward-haar} gives
 \[
- |Q_0'(x)|\le4 M m^2 S .
+ x^2\le
+ \frac{19/(4s)+1/N}{3/(25\cdot37)-13/(25s)}
+ <\frac{93}{100}.
 \]
-The reciprocals \(1/s\), \(s\ge M\), have successive gaps at most \(1/M^2\) and accumulate at zero. Integrating from the mesh, using~\eqref{eq:integer-operator-bound}, yields \(S\le33+(4m^2/M)S\le33+S/2\), hence \(S\le66\). Integration from \(0\) to \(1/n\) for \(n\ge M\) gives
+Here \(v(\log2)/n\le1/N\) and \(vb\le1/s\).
+It follows that \(bMx\le38/s\).
+
+For the middle interval put \(L(b)=3+\log(1+2nb^2)\). Its derivative with respect to \(\log b\) is at most two and \(L(b)\ge3\). Thus \(L(b)/b^j\) decreases in \(b\) for each \(j\ge1\). Expanding the factor \(1+bK\) in \eqref{eq:determinant-thinning} shows that every term after substitution of \eqref{eq:tangent-dimension} is largest at \(b_*\). At that endpoint
 \[
- |Q_0(1/n)-Q_0(0)|\le264Mm^2/n\le 2^{15}(m+1)^7/n .
+ L(b_*)\le3+\log(1+2N/s^2)+14\log v\le15v,\qquad
+ 1+b_*K\le1+37/s .
 \]
-Taking suprema proves the first bound in~\eqref{eq:inv-bound}; the operator geometric series in this finite-dimensional norm gives the second.
+Consequently
+\[
+ x^2\le
+ \frac{2(1+37/s)}{Nv^{18}}
+ \left(27s^2v^5+\frac{50}{99}\,15s^3v^7\right)<\frac56 .
+\]
+The powers are \(v^5\) from \(T_0 b_*^{-2}\) and \(v^7\) from
+\(L(b_*)b_*^{-3}\). After division by \(v^{18}\), each term is bounded by its value at \(v=1\).
+
+For the cross term use the coarse column bound in
+\eqref{eq:determinant-thinning}. Since \(T_0\le2(1+\log n)\),
+\[
+ (bx)^2\le
+ \frac{2(1+2b)(1+\log n)}{n}\,(b^{-1}+K).
+\]
+In the middle interval \(b^{-1}+K\le(s+37)v^2\). In the last interval \(b^{-1}+K\le(100+37)v\). Multiplication by \(M^2\le38^2v^2\) gives the two explicit comparisons
+\[
+ \begin{aligned}
+ (bMx)^2
+ &\le\frac{2(1+2/100)\,27(s+37)38^2}{N}
+            \frac{v^5}{v^{18}}<\frac1{25^2}
+       &&(b_*<b\le1/100),\\
+ (bMx)^2
+ &\le\frac{2(1+102/100)\,27(100+37)38^2}{N}
+            \frac{v^4}{v^{18}}<\left(\frac3{200}\right)^2
+       &&(b>1/100).
+ \end{aligned}
+\]
+For the last energy bound, use \(b^{-2}\le10^4\) in the same estimate before multiplication by \(M^2\). This time the numerator has only \(v^2\), giving
+\[
+ x^2\le\frac{2(1+102/100)\,27(100+37)10^4}{N}
+                    \frac{v^2}{v^{18}}<\frac1{500}.
+\]
+Thus the reductions to \(v=1\) follow analytically from the displayed powers. Exact rational endpoint comparisons certify the constants in the table.
+
+Finally \(W\) increases with \(b\). In the first interval use
+\(B(b)\le19/(4s)\), and in the second use \(B(1/100)<7/200\).
+The inequality \(e^y\le(1-y)^{-1}\) gives the stated bounds in both cases. In the last interval \(B(51/100)<4/5\), and
+\(e^{4/5}\le(1-1/10)^{-8}\) gives \(W(b)<5\).
+This completes the verification of \eqref{eq:width-envelopes}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit-threshold}]
+First suppose that \(A\) is a correlation matrix and \(\lambda\) is self-conjugate. We may assume \(2I_\lambda(A)>P\). By
+\eqref{eq:scaled-polar} and \eqref{eq:width-envelopes}, \(x\le1\) and the error inside the parentheses of \eqref{eq:spectral-pairing} in replacing \(a\) by \(x\), including the last spectral term, is at most
+\[
+ \frac{2x}{n}+\frac1{n^2}+\frac{bM}{n}+\frac{M^2}{4n}
+ \le\frac{402}{N}<\frac1{1000}.
+\]
+In the three rows of \eqref{eq:width-envelopes}, the resulting upper bounds for \(W(b)^2(x^2+bMx+1/1000)\) are, respectively,
+\[
+ \frac{68030469}{70000000},\qquad
+ \frac{385581}{400000},\qquad \frac9{20}.
+\]
+Each is less than \((99/100)^2\). Combining \eqref{eq:spectral-pairing} and \eqref{eq:scaled-polar} yields
+\[
+ \frac{|\Delta_\lambda(A)|}{P}
+ \le n(99/100)^n<\frac1{648n^7}.
+\]
+Indeed
+\[
+ (100/99)^n\ge\binom n{16}99^{-16}
+ \ge\frac{n^{16}}{198^{16}16!}>648n^8
+\]
+because \(N^8>648\cdot198^{16}\cdot16!\).
+
+If \(Q>1/9\), the ordinary deficit \eqref{eq:deficit} exceeds
+\(P/(648n^7)\) and absorbs the correction. If \(Q\le1/9\), the local estimate \eqref{eq:local-ball} applies. For a non-split character the matrix function is the mean of the two transpose-associated ordinary immanants, each bounded by \(P\).
+
+For a general positive semidefinite matrix, a zero diagonal entry forces a zero row and column, so every permutation monomial vanishes. Otherwise let \(D_0=\diag(A_{ii})\) and write \(A=D_0^{1/2}A_0D_0^{1/2}\) with \(A_0\) a correlation matrix. Every monomial acquires the same factor \(\det D_0\). The correlation-matrix inequalities therefore give the assertion at all ranks.
 \end{proof}
 
-\subsection{Endpoint estimates and completion of the threshold proof}
+The supplementary radial checks in Section~\ref{sec:verification} concern the polynomial
+\(g_{\lambda,E}(t)=\per(I+tE)-I_\lambda(I+tE)\).
+On the specified finite examples, Bernstein subdivision certifies nonnegativity of \(g'_{\lambda,E}(t)/t\) on \([0,1]\), with the value at zero given by continuity. The uniform deficit and threshold follow from the deletion, flag, and determinant estimates above.
 
-We verify the numerical domains explicitly, distinguishing internal comparisons of log budgets from their comparisons to powers of \(n\).
+\section{Two-Slot Contractions, Squares, and Rank Bounds}\label{sec:two-slot}
 
-\paragraph{Internal budgets.}
-All the following normalized upper comparisons are constant or decreasing in \(L\ge1\); we bound them at \(L=1\). For localization,
-\[
- \frac{1+8u/\eta}{v}\le2^{-137}+2^{-28},\qquad
- \frac{1+3000uv/\eta^2}{w}\le2^{-272}+\frac{3000}{8192},\qquad
- \frac{1+u/\delta^2}{R_*}\le2^{-133}+\frac12 .
-\]
-Indeed \(u/v=2^{-47}L^{-7}\), \(uv/w=2^{-45}\), and \(u/R_*=2^{-43}\). The first comparison gives \(1+v+8u/\eta\le3v\); the next two absorb the ceilings in \(\lceil Q^2/s_0\rceil\) and \(R\). For~\eqref{eq:circle-bound} the three ratios to \(V\) satisfy
-\[
- \frac{6wL}{V}=\frac6{16},\qquad
- \frac{2^{10}J(1+u)}{V}\le 2^{-161},\qquad
- \frac{16(R_*+1)^2}{V}\le\frac1{16}.
-\]
-Here \(1+u\le2u\), \(1+R_*\le2R_*\), and the residual powers of \(L\) in the last two upper bounds before evaluation are \(L^{-22},L^{-8}\). Thus their sum leaves room in \(V\). For the tail, \(m_0\theta/2=2V\) identically, and \(V\ge19L\ge5L+14\) already from \(L=1\). Likewise \(m_0\ge2\) gives \(m+1\le m_0+2\le 2^{293}L^{36}\). These additive comparisons do not use an upper endpoint for \(L\).
+\subsection{The unsymmetrized contraction and the two-slot diamond}
 
-\paragraph{Comparisons with order.}
-Put \(N=2^{5120}\). The integral of \(1/x\) on \([1,2]\) gives \(\log2>1/2\), and \(1+7/10+(7/10)^2/2+(7/10)^3/6>2\) gives \(\log2<7/10\). Hence
+Number the last four slots locally from \(1\) to \(4\), with the cut between \(2\) and \(3\), and put
 \[
- L_{\rm lo}:=2561\le L(N)\le3585<4096=:L_{\rm hi}.
+ a=(12),\qquad b=(34),\qquad B=(13)(24)=s_2s_1s_3s_2,
+ \qquad P_\pm=(1\pm b)/2.
 \]
-For the four smooth envelope ratios \(L^\beta/n^\gamma\) needed here the pairs are
+Each compression \(P_\pm BP_\pm\) commutes with the odd permutation \(b\), so its twisted trace vanishes even after weighting on the long block. The difference \((B-bBb)/2\) has expectation \(-1/2\) on \(u\otimes y\) for \(u=e_2\otimes e_1\) and \(y=e_1\otimes e_2\). The unsymmetrized swap retains the off-diagonal matrix coefficient and, for \(u\in E\otimes V^{\otimes2}\) and \(y\in V^{\otimes2}\), satisfies
 \[
- (7,1/8),\qquad(35,1),\qquad(180,1),\qquad(252,1).
+ \langle u\otimes y,B(u\otimes y)\rangle
+   =\bigl\|(\mathrm{id}_E\otimes\langle y|)u\bigr\|^2.
 \]
-Their log derivatives in \(\log n\) are \(\beta/L-\gamma\), all negative already at \(L_{\rm lo}\), since \(56,35,180,252<2561\). Thus each ratio decreases for \(n\ge N\). At \(N\) we now use \(L_{\rm hi}=2^{12}\) for the \emph{increasing numerators}:
-\begin{align*}
- 2^{45} L_{\rm hi}^7&=2^{129}<2^{640}=N^{1/8},\\
- 2^{273} L_{\rm hi}^{35}&=2^{693}<N,\\
- 2^6(2^{293} L_{\rm hi}^{36})^5&=2^{3631}<N,\\
- 2^{15}(2^{293} L_{\rm hi}^{36})^7/N&=2^{5090-5120}=2^{-30}<1/8192 .
-\end{align*}
-Consequently \(Q\le n^{1/8}\), \(2w\le n\), \(M\le n\), and \(d\le 1/8192\) throughout the range. This differentiates only smooth envelopes, not a ceiling. Also \(e_0=n^{-2}\le\delta\), \(ne_0,ne_0^2\le1\), and the Schur comparison \(4n^2/(n^6-3n)\le e_0\) is equivalent here to \(n^2-3/n^3\ge4\), with increasing left side. Both \(|U|\ge n/2\) and \(n-h\ge(n-1)/2\) exceed the ordinary dominance threshold. This verifies all size assumptions in~\eqref{eq:local-envelopes}--\eqref{eq:effective-tail} and Proposition~\ref{prop:inversion}.
+Indeed, writing \(u=\sum_j v_j\otimes q_j\) in an orthonormal basis of \(V^{\otimes2}\) gives the squared norm of \(\sum_j\langle y,q_j\rangle v_j\). Thus \(w^*Bw\) has nonnegative expectation on every Gram product tensor for \(w\in\CC[S_{n-2}]\). Its conjugation average over \(A_n\) has the same positivity.
 
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:explicit-threshold}]
-In Case~1 take \(g\) to be the truncation through degree \(m\) in \(t\) of \(x_{\Phi_\omega}(I+tE)\), evaluated at \(t=1\) and viewed as a function of \(\omega\). It belongs to \(\Fcal_m\) because \(E\) has zero diagonal and the degree counts the total length of the nonfixed cycles. Its finite replacement \(g^{[n]}(\lambda)\) is precisely the corresponding truncation for \(r_\lambda\). By the color bound and~\eqref{eq:effective-tail},
-\[
- \|g\|\le P+n^{-5},\quad
- |g(\omega_\lambda)-Y_\lambda(A)|\le n^{-5},\quad
- |g^{[n]}(\lambda)-I_\lambda(A)|\le n^{-5}.
-\]
-Equation~\eqref{eq:exact-symbol} applied to \(B_n^{-1}g\) gives \(g^{[n]}(\lambda)=(B_n^{-1}g)(\omega_\lambda)\), where \(\omega_\lambda\) lies in the norm domain. Hence
-\[
- |I_\lambda(A)-Y_\lambda(A)|
- \le 2n^{-5}+\frac{d}{1-d}(P+n^{-5})\le P/1000
-\]
-by \(d\le1/8192\), \(n\ge10\), and \(P\ge1\).
+Let \(\lambda=\lambda'\vdash n\), and let \(\beta,\beta'\subset\lambda\) be distinct transposed diagrams of size \(n-2\). Fix a common subdiagram \(\xi\) of size \(n-4\), a standard tableau \(R\) of shape \(\xi\), and \(e\in\{1,-1\}\). Require that the \(a\)-eigenline of sign \(e\) on \(\xi\to\beta\) and the \(a\)-eigenline of sign \(-e\) on \(\xi\to\beta'\) both exist. Choose real unit vectors \(u,u'\) on these lines, using the same prefix \(R\) for both.
 
-On the other hand~\eqref{eq:entropy-split} with \(Q\le n^{1/8}\) and \(k\ge n-1\) gives
+Write \(u_s\) for extension along a legal two-cell suffix with ordered contents \(s\). Transposition sends its contents to \(-s\), in the same order. Put
 \[
- |\Delta_\lambda(A)|\le2^{n/2}n^{-n/8+3/8}\le n^{-n/16}.
+ \begin{aligned}
+ D^e_{\beta,\xi}
+   &=\frac1{f^\lambda}\sum_{\nu\vdash n} f^\nu I_\nu
+       \sum_{s:\,\beta\to\nu}\langle u_s,\rho_\nu(B)u_s\rangle,\\
+ m&=\sum_{s:\,\beta\to\lambda}\eta_s
+             \langle u'_{-s},\rho_\lambda(B)u_s\rangle .
+ \end{aligned}
 \]
-Indeed \(\sqrt2\le n^{1/32}\) for \(n\ge2^{16}\) and \(3/8\le n/32\) for \(n\ge12\). The symmetry gap~\eqref{eq:sym-gap} now yields
-\[
- P-I_\lambda(A)\ge (1/434-1/1000)P>P/800>|\Delta_\lambda(A)|.
-\]
-This pays for both signs in~\eqref{eq:split-decomp}. Case~2 and the three sufficient regimes already include their respective boundary equalities. For non-split characters the average of the two sign-associated ordinary immanants is at most \(P\) by ordinary dominance. Finally, undoing diagonal normalization, or treating a zero row directly, gives the theorem on the entire positive semidefinite cone.
-\end{proof}
+Define \(D^{-e}_{\beta',\xi}\) using \(u'\). Give the first suffix to \(\lambda\) sign \(\eta_s=1\) and the other, if present, sign \(-1\). Then
+\begin{equation}\label{eq:two-slot-diamond}
+ D^e_{\beta,\xi}+t^2D^{-e}_{\beta',\xi}
+       \ \ge\ 2|t|\,|m|\,|\Delta_\lambda|,
+ \qquad t\in\RR .
+\end{equation}
 
-\section{Small-Order Closures Through \texorpdfstring{$A_{15}$}{A15} and Partial Closures at \texorpdfstring{$A_{16},A_{17}$}{A16 and A17}}\label{sec:small-orders}
+To prove this, take any standard tableau \(Q\) of shape \(\beta\). In the \(\beta\)- and \(\beta'\)-blocks of \(\CC[S_{n-2}]\) prescribe the two rank-one maps
+\[
+       e_Q\longmapsto u,\qquad e_{Q^t}\longmapsto z u',
+\]
+with all other entries zero. Fourier inversion realizes them by a single \(w\). Thus the domain tableaux are transposes while the two images have the common prefix \(R\). The ordinary traces of \(w^*Bw\) in \eqref{eq:twirl-fourier}, divided by \(f^\lambda\), give \(D^e_{\beta,\xi}+|z|^2D^{-e}_{\beta',\xi}\).
+
+A twisted trace can occur only in a self-conjugate diagram containing both \(\beta\) and \(\beta'\), since the intertwiner exchanges their domain branches. Their union is self-conjugate and has size \(n\) or \(n-1\). In the first case the union is \(\lambda\). In the second a self-conjugate one-cell extension must add the next diagonal cell, whose position is unique. Hence \(\lambda\) is the only possible twisted block.
+
+On the first domain suffix write \(J_\lambda e_{Q,s}=j e_{Q^t,-s}\). Interchanging the last two entries reverses tableau parity, so the phase on any suffix is \(j_s=\eta_s j\). If \(c_s=\langle u'_{-s},\rho_\lambda(B)u_s\rangle\), the upper-right entry of \(w^*Bw\) on this domain pair is \(z\overline{c_s}\). Its contribution to the \(J_\lambda\)-trace is \(2\RePart(zj_s\overline{c_s})\). Thus the paired trace for arbitrary complex choices of the eigenvectors is \(2\RePart(zj\overline m)\). For our real choices \(m\in\RR\), and \(z=\pm t\overline j\) gives both signs of \(2tm\). The fixed sign relating \(J_\lambda\) and \(\widetilde J_\lambda\) in \eqref{eq:twirl-fourier} merely exchanges these choices. Positivity proves \eqref{eq:two-slot-diamond}. Using either rank-one map alone also gives \(D^e_{\beta,\xi},D^{-e}_{\beta',\xi}\ge0\).
+
+\subsection{The exact two-slot formula for a square}
+
+Let \(d\ge3\), \(\lambda=(d^d)\), and \(\beta=(d^{d-2},d-1,d-1)\). Remove from \(\beta\) the corner of content \(-1\), then the corner of content \(2\), to obtain \(\xi\). The four-cell paths from \(\xi\) to \(\lambda\) have precisely the content words
+\[
+       (2,1,-1,0),\qquad (2,-1,1,0),\qquad (-1,2,1,0).
+\]
+The first word spans the joint \((a,b)\)-line of signs \((-,+)\). On the other two words \(b=-1\), and the two-dimensional Young matrix of \(a\) has a single \(+1\)-line. Since \(BaB=b\) and \(BbB=a\), the orthogonal involution \(B\) exchanges the \((-,+)\) and \((+,-)\) lines isometrically. The suffix to the square from each grandparent is unique, so \(|m|=1\). Transposition gives the same conclusion with prefix shape \(\xi'\).
+
+Write \(E_\rho=I_\rho+I_{\rho'}\). From \(\beta\) form \(X\) by adding two cells to the first row, \(Y=(\beta,2)\) by appending a row of length two, and \(Z\) by adding one cell to the first row and appending a singleton. We claim
+\begin{equation}\label{eq:square-two-slot}
+ \begin{aligned}
+ |\Delta_{(d^d)}|
+   &\le a_d E_X+b_d E_Y-(a_d+b_d)E_Z,\\
+ a_d&=\frac{d(d^2-1)}{8(2d+1)},\qquad
+ b_d=\frac{d(d^2-1)}{8(2d-1)} .
+ \end{aligned}
+\end{equation}
+
+Apply \eqref{eq:two-slot-diamond} at \(t=1\) for \(\xi\) and \(\xi'\), add, and divide by four. To compute the ordinary terms, diagonalize the short swap \(b\) in the suffix trace. A vector with long sign \(e\) and short sign \(-e\) is sent by \(B\) to the orthogonal long sign \(-e\). Thus the positive long line contributes the horizontal two-mark Pieri row, and the negative long line contributes its vertical counterpart. Transposition pairs the vertical rows with the horizontal rows because the two-slot swap is even.
+
+On \(\beta\) the horizontal marks have contents \(\{-1,2\}\) and \(\{-2,-1\}\). For a consecutive addition \(v,v+1\), the two-mark coefficient before multiplication by \(f^\nu\) is \(2/((v-z)(v-w))\) for marks \(z,w\), by \eqref{eq:marked-pieri-swap} below. The two markings together give
+\[
+ \frac{2}{(v+1)(v-2)}+\frac{2}{(v+2)(v+1)}
+       =\frac{4v}{(v+1)(v^2-4)} .
+\]
+Here \(v=d\) gives \(X\), and \(v=-d\) gives \(Y\). The hook-length formula gives
+\[
+ \frac{f^X}{f^\lambda}
+   =\frac{(d^2-1)(d+1)(d^2-4)}{8(2d+1)},\qquad
+ \frac{f^Y}{f^\lambda}
+   =\frac{(d^2-1)(d-1)(d^2-4)}{8(2d-1)} .
+\]
+Multiplication and division by four give \(a_d,b_d\). For the two mixed additions with contents \(\{1,v\}\), \(v=\pm d\), the respective marked coefficients are \(-1/(v+1)\) and \(1/(v+1)\). They cancel. The only remaining horizontal addition is \(Z\), with contents \(\{-d,d\}\). Each dimension-weighted row sums to zero, since all supported permutations cross the cut, so its combined coefficient is \(-a_d-b_d\). At \(d=3\) the repeated-column rule \(F_X(z)=0\) is applied whenever the marked column meets the added strip, before taking any reciprocal. In particular the two coefficients for the bottom addition are \(1/5\) and \(1\). This gives \(a_3=3/7\) and \(b_3=3/5\) and completes the proof.
+
+For comparison, the one-slot square inequality \eqref{eq:one-slot-square}, proved in Section~\ref{sec:families}, is
+\[
+ Y_\pm((d^d);A)
+   \le \frac{d+1}{2}I_{\nu_+}(A)
+        -\frac{d-1}{2}I_{\nu_+'}(A),
+ \qquad \nu_+=(d+1,d^{d-2},d-1).
+\]
+At \(d=4\), the two-slot inequality is
+\[
+ |\Delta_{(4^4)}|
+ \le \frac56 E_{(6,4,3,3)}
+     +\frac{15}{14}E_{(4,4,3,3,2)}
+     -\frac{40}{21}E_{(5,4,3,3,1)} .
+\]
+Take \(3/10\) of the one-slot inequality and \(7/10\) of the bound obtained by adding \(I_{(4^4)}\) to the last display. The positive coefficients are \(7/10\) on the square, \(7/12\) on each shape in the first transpose pair, and \(3/4\) on \(\nu_+\) and on each shape in the second pair. In general \(\nu_+\) is distinct from \(\lambda,X,X',Y,Y'\). With \(L=(d+1)/2\) and \(K=\max\{1,b_d\}\), weights \(K/(K+L)\) on the one-slot bound and \(L/(K+L)\) on the two-slot bound put every positive coefficient at most \(KL/(K+L)<L\).
+
+Three further instances of \eqref{eq:two-slot-diamond} at order \(17\) are given below. In each case the displayed suffix \(s\) from \(\beta\) to \(\lambda\) is unique. Applying the four adjacent Young matrices in \(B\) gives the indicated squared matrix coefficient.
+\[
+\begin{array}{@{}llllcr@{}}
+\toprule
+ h(\lambda)&\beta&\xi&s&e&m^2\\
+\midrule
+ (13,3,1)&(5,3^2,1^4)&(5,3^2,1^2)&(5,6)&-1&117/121\\
+ (9,7,1)&(4^2,3,2^2)&(4^2,3,2)&(4,3)&+1&45/49\\
+ (9,5,3)&(5,3^3,1)&(5,3^2,1^2)&(2,1)&+1&5/9\\
+\bottomrule
+\end{array}
+\]
+
+\subsection{Signed hook products for the four-by-four square}
+
+For \(K=J\) or \(K=\widetilde J\), denote by \(\Delta_\gamma^K\) the normalized difference computed with \(K_\gamma\). Thus \(\Delta_\gamma^{\widetilde J}=\Delta_\gamma\) in the notation of Section~\ref{sec:twisted-trace}. Let \(c_\gamma\) be its prescribed product of increasing cycles on consecutive intervals, in decreasing order of length. In the tableau convention the traces are
+\[
+\begin{array}{@{}lccccc@{}}
+\toprule
+ \gamma &(2,1)&(3,1^2)&(4,1^3)&(3^3)&(4^4)\\
+\midrule
+ \Tr(J_\gamma\rho_\gamma(c_\gamma))
+     &i\sqrt3&+\sqrt5&+i\sqrt7&+i\sqrt{15}&+\sqrt{105}\\
+\bottomrule
+\end{array}
+\]
+
+Here is a direct determination of the signs. In the path expansion of Lemma~\ref{lem:split-support}, equality of every prefix size with the sum of the corresponding principal hooks forces each cycle interval to fill its own hook. Its first label occupies the diagonal. The remaining labels form consecutive pairs in transposed cells, in order of distance from the diagonal. Let \(T_0\) place the upper member of each pair first. For any contributing tableau \(T\), put \(\epsilon_t=1\) if pair \(t\) in a given hook has this order and \(-1\) otherwise. In the adjacent-generator expansion of the increasing cycle, acting from right to left, the unswapped generator immediately before pair \(t\) has axial difference
+\[
+        -\epsilon_t t+\epsilon_{t-1}(t-1),
+\]
+with second term zero at \(t=1\). Its sign is \(-\epsilon_t\), and the chosen off-diagonal entries are positive. The sign of the Young coefficient from \(T\) to \(T^t\) is therefore \((-1)^{m_\gamma}\prod\epsilon_t\), with product over all hooks. The factor from applying \(J_\gamma\) contains
+\(\sgn(T^t)=(-1)^{m_\gamma}\sgn(T_0)\prod\epsilon_t\). Every summand thus has phase \(i^{m_\gamma}\sgn(T_0)\). The row-reading inversion counts of \(T_0\) in the five shapes are \(0,1,3,3,15\), respectively. Lemma~\ref{lem:split-support} supplies the magnitudes.
+
+Write \(\eta_k=((k+1)/2,1^{(k-1)/2})\) for the self-conjugate hook of odd size \(k\), with \(\Delta^K_{\eta_1}(A_{\{i\}})=A_{ii}\). For an ordered partition of the indices, its shuffle sign is the sign of the word listing each block in increasing order. With uniform averages over the indicated supports, the two factorizations are
+\[
+\begin{aligned}
+ \Delta^K_{(4^4)}(A)
+ &=\sigma_K\,400\,\EE_{|S|=7}
+       \bigl[\sgn(S,S^c)\,
+       \Delta^K_{\eta_7}(A_S)\Delta^K_{(3^3)}(A_{S^c})\bigr]\\
+ &=\sigma_K\,57600\,\EE_{(S_7,S_5,S_3,S_1)}
+       \left[\sgn(S_7,S_5,S_3,S_1)
+       \prod_{k\in\{7,5,3,1\}}\Delta^K_{\eta_k}(A_{S_k})\right],
+\end{aligned}
+\]
+where \(\sigma_J=-1\) and \(\sigma_{\widetilde J}=+1\). Indeed, the distinct cycle lengths determine their supports uniquely. The conjugator sign factors as the shuffle sign times the internal conjugator signs. Passing from sums over supports to averages gives the degree factors
+\[
+ \binom{16}{7}\frac{20\cdot42}{24024}=400,\qquad
+ \binom{16}{7,5,3,1}\frac{20\cdot6\cdot2}{24024}=57600 .
+\]
+For \(J\), both products of component traces equal \(-\sqrt{105}\), while the square trace is \(+\sqrt{105}\). This gives the multipliers \(-400\) and \(-57600\). For \(\widetilde J\), the prescribed traces \(i^{m_\gamma}\sqrt{\prod_i h_i}\) multiply exactly, giving \(+400\) and \(+57600\). All dominance inequalities depend only on \(|\Delta_\gamma|\).
+
+\subsection{Rank bounds for square diagrams}
+
+Fix \(\lambda=(d^d)\), \(n=d^2\), and first suppose \(d\ge3\) and \(\rank A\le d\). A zero diagonal entry forces its row to vanish and hence all the matrix functions to vanish. Otherwise diagonal homogeneity lets us take unit Gram vectors \(v_i\in\CC^d\).
+
+For a uniform ordered partition \(\mathcal B\) into \(d\) blocks of size \(d\), take the product of the normalized alternating projectors on the blocks. Its Specht traces are nonnegative. Its trace on \(\lambda\) is one by vertical Pieri, since each of the \(d\) vertical strips must add one cell to every row of the square. Ordinary conjugation averaging and positivity of the ordinary immanants give
+\[
+ I_\lambda(A)\le
+ \frac{n!}{f^\lambda(d!)^d}\,
+       \EE_{\mathcal B}\prod_{B\in\mathcal B}\det A_B .
+\]
+If \(m\) vectors remain, Cauchy--Binet identifies the sum of their \(d\)-cell Gram determinants with
+\(\det(\sum_i v_iv_i^*)\le(m/d)^d\), by the trace bound on the determinant. The conditional mean of the next determinant is at most \((m/d)^d/\binom md\). Iterating over \(m=d^2,d^2-d,\ldots,d\) yields
+\[
+ I_\lambda(A)\le\frac{n!}{f^\lambda(d!)^d}
+        \prod_{j=1}^d\frac{j^d}{\binom{jd}{d}}
+      =\frac{(d!)^d}{f^\lambda}.
+\]
+Since \(I_\lambda\pm\Delta_\lambda\ge0\), either constituent is at most \(2I_\lambda\).
+
+For a standard complex Gaussian \(g\in\CC^d\), Wick's formula gives
+\(\per(A)=\EE\prod_i|\langle g,v_i\rangle|^2\). Its direction \(u\) is uniform and independent of its radius, with \(\EE\|g\|^{2n}=d^{\overline n}=d(d+1)\cdots(d+n-1)\). Each \(|\langle u,v_i\rangle|^2\) has the \(\mathrm{Beta}(1,d-1)\) law and mean logarithm \(-H_{d-1}\), where \(H_j=\sum_{k=1}^j1/k\). Jensen's inequality therefore gives
+\[
+ \per(A)\ge d^{\overline n}
+       \exp\!\left(\sum_i\EE\log|\langle u,v_i\rangle|^2\right)
+       =d^{\overline n}e^{-nH_{d-1}}.
+\]
+Restoring the diagonal factors gives the homogeneous estimate
+\[
+ 2I_\lambda(A)\le C_d\,\per(A),\qquad
+ C_d=\frac{2(d!)^d e^{nH_{d-1}}}{f^\lambda d^{\overline n}} .
+\]
+
+Midpoint integration of \(1/x\) on \([1/2,d-1/2]\) gives \(e^{H_{d-1}}\le2d-1\). For the seven values \(3\le d\le9\), take \(U_3=9/2>e^{3/2}\) and \(U_d=2d-1\) otherwise. Direct substitution of the square hook lengths \(2d+1-i-j\) gives the finite comparison
+\[
+ \max_{3\le d\le9}
+ \frac{2(d!)^d U_d^n}{f^{(d^d)}d^{\overline n}}
+   =\frac{43046721}{110387200}<\frac25 .
+\]
+For \(d\ge10\), the mean hook length is \(d\), so \(f^\lambda\ge n!/d^n\). Using \(d!\le((d+1)/2)^d\), \(d^{\overline n}\ge n!\), and \(n!\ge(n/e)^n\), we obtain
+\[
+ C_d\le 2\left(\frac{e^2(d+1)(2d-1)}{2d^3}\right)^{d^2}
+       <2(0.88)^{d^2}<1 .
+\]
+This proves dominance at rank at most \(d\). The square at \(d=2\) is also an even double hook, covered by Section~\ref{sec:families}.
+
+For ambient rank \(r\ge d\), let \(Q\) project onto a uniform complex \(d\)-plane in \(\CC^r\), and let \(A_Q\) be the Gram matrix of \(Qv_1,\ldots,Qv_n\). By unitary invariance and trace, the average of \(Q^{\otimes n}\) acts on Schur type \(\mu\) by \(s_\mu(1^d)/s_\mu(1^r)\). In particular, \(s_{(d^d)}(1^d)=1\), and the two projection scalars are
+\[
+ \EE I_\lambda(A_Q)=\frac{1}{s_\lambda(1^r)}I_\lambda(A),
+ \qquad
+ \EE\per(A_Q)=\frac{d^{\overline n}}{r^{\overline n}}\per(A).
+\]
+Averaging the homogeneous estimate \(2I_\lambda(A_Q)\le C_d\per(A_Q)\) cancels \(d^{\overline n}\) and gives
+\[
+ Y_\pm(\lambda;A)\le 2I_\lambda(A)
+ \le \frac{2(d!)^d\,s_\lambda(1^r)e^{nH_{d-1}}}
+           {f^\lambda r^{\overline n}}\,\per(A).
+\]
+For \((4^4)\), the hook-content formula gives Schur dimensions \(1,70,1764\) at \(r=4,5,6\). Using \(e^{11/6}<63/10\), the three factors multiplying the permanent are bounded above, rounded upwards, by \(0.008390,\ 0.117453,\ 0.704717\), respectively. Each is less than one, proving the rank-six assertion.
+
+\section{Complete Small-Order Closure Through \texorpdfstring{$A_{20}$}{A20} and \texorpdfstring{$(5^5)^\pm$}{(5^5)+-}}\label{sec:small-orders}
 
 To close all remaining non-hook self-conjugate shapes for $8\le n\le 15$—and extend into $A_{16}$ and $A_{17}$—without assuming dominance at smaller orders, we represent the class function $P_n-I_\lambda$ as an exact nonnegative rational combination of classical positive semidefinite lower atoms together with explicit split upper-bound atoms controlling $|\Delta_\lambda|$. Every certificate is verified in exact rational arithmetic using the hook-length character degree $f^\lambda$ recomputed directly from $\lambda$.
 
@@ -1157,7 +1236,148 @@ The remaining shape enumeration can be checked without any matrix tests: enumera
 \end{tabular}
 \end{table}
 
-Every decomposition in Table~\ref{tab:small-certs} is verified in exact rational arithmetic against the recomputed hook-length degree \(f^\lambda\) (confirmed equal to \(\chi^\lambda(1^n)\)) with zero non-classical sub-order gap atoms and strict payment margins above~\(1\). Together with \(1\le n\le 7\)~\cite{PengWu2026Primitive}, non-split dominance through order~\(211\)~\cite{Kunisky2026}, all odd single hooks~\cite{WuPeng2026SeventeenMillion}, and the even double hook \((8,2,1^6)\) at \(n=16\) from Theorem~\ref{thm:families}(a) (giving four of five split shapes at \(16\), leaving only \((4^4)\), and two of five at \(17\) with \((9,1^8)\)), this completes the proof of Theorem~\ref{thm:small-orders}.
+Every decomposition in Table~\ref{tab:small-certs} is verified in exact rational arithmetic against the recomputed hook-length degree \(f^\lambda\) (confirmed equal to \(\chi^\lambda(1^n)\)) with zero non-classical sub-order gap atoms and strict payment margins above~\(1\). Together with \(1\le n\le 7\)~\cite{PengWu2026Primitive}, non-split dominance through order~\(211\)~\cite{Kunisky2026}, all odd single hooks~\cite{WuPeng2026SeventeenMillion}, and the even double hook \((8,2,1^6)\) at \(n=16\) from Theorem~\ref{thm:families}(a) (giving four of five split shapes at \(16\), leaving only \((4^4)\), and two of five at \(17\) with \((9,1^8)\)), this establishes the pure-classical small-order coverage through order~\(15\), together with four of the five split shapes at~\(16\) and two of the five at~\(17\).
+
+\subsection{Marked Pieri swaps, bottom-singleton moves, and closure through \texorpdfstring{$A_{20}$}{A20} and \texorpdfstring{$(5^5)^\pm$}{(5^5)+-}}
+
+Let \(J=\beta/\delta\) be a horizontal strip of \(k\) marked cells and \(X=\nu/\beta\) a horizontal strip of \(q\) added cells, where \(1\le k\le q\). Identify each mark with its content \(z\), retaining its column. Define
+\[
+\begin{gathered}
+ F_X(z)=
+ \begin{cases}
+  0,&\text{if the column of the mark meets }X,\\
+  \displaystyle\prod_{x\in X}\left(1+\frac{1}{c(x)-z}\right),
+       &\text{otherwise},
+ \end{cases}\\
+ w(I,J)=\prod_{\substack{z\in I\\v\in J\setminus I}}
+                 \left(1+\frac1{z-v}\right).
+\end{gathered}
+\]
+Kunisky's marked Pieri swap~\cite{Kunisky2026} gives the nonnegative linear form \(\sum_\nu f^\nu a_\nu(J)I_\nu\), supported on the horizontal \(q\)-extensions of \(\beta\), where
+\begin{equation}\label{eq:marked-pieri-swap}
+ a_\nu(J)=\binom qk^{-1}\!
+       \sum_{I\subseteq J}(-1)^{k-|I|}\,w(I,J)
+                          \prod_{z\in I}F_X(z).
+\end{equation}
+For a vertical row, transpose the input and output diagrams and multiply the coefficients by \((-1)^k\).
+
+For positivity, project the marked long slots and the short block onto their respective symmetric Pieri lines. On a product input, exchanging the \(k\) marked slots with \(k\) short slots has expectation \(\Tr(\rho_1\rho_2)\ge0\), where the \(\rho_i\) are their positive reduced density matrices. The same calculation applies to alternating projectors on the two blocks. Transposition twists the product of \(k\) disjoint transpositions by \((-1)^k\), giving the stated vertical rule. Each row sums to zero by evaluation at the identity matrix, since every permutation in the compressed swap crosses the cut.
+
+For the coefficient formula, the squared coordinate of a normalized symmetric strip vector in insertion order \(c_1,\ldots,c_k\) is
+\[
+ \frac1{k!}\prod_{i<j}\left(1+\frac1{c_j-c_i}\right).
+\]
+Young's adjacent-swap matrices give the ratios of these coordinates, and antisymmetrizing the Vandermonde gives their normalization. Hence the probability that \(I\) is inserted last equals \(w(I,J)/\binom{k}{|I|}\). The same formula on the combined strip shows that the expectation of the full symmetrizer on the two strip vectors is \(\prod_{z\in J}F_X(z)/\binom{k+q}{k}\). If a column repeats, the combined symmetric line is absent and this expectation is zero.
+
+Alternatively, expand the full symmetrizer by the number \(j\) of slots crossing in each direction. The fraction of permutations with \(j\) crossings is \(\binom kj\binom qj/\binom{k+q}{k}\). Conditioning on the \(j\) marks inserted last and cancelling the common denominator yields
+\[
+ \prod_{z\in J}F_X(z)=
+   \sum_{I\subseteq J}\binom q{|I|}w(I,J)a_\nu(I),
+ \qquad a_\nu(\varnothing)=1.
+\]
+An illegal last subset has weight zero. For \(K\subseteq I\subseteq J\), the cross products satisfy
+\[
+ w(I,J)w(K,I)=w(K,J)w(I\setminus K,J\setminus K).
+\]
+The Vandermonde normalization also gives
+\(\sum_{L\subseteq U,\,|L|=j}w(L,U)=\binom{|U|}{j}\). Thus in the alternating subset sum the coefficient indexed by \(K\) vanishes unless \(K=J\), by the binomial theorem. This inverts the triangular relation and proves \eqref{eq:marked-pieri-swap}.
+
+For \(k=q=1\) the row at a removable content \(c\) of \(\alpha\) is
+\[
+ S(\alpha,c)=\sum_{\nu=\alpha+\square_b}\frac{f^\nu}{b-c}\,I_\nu .
+\]
+To move a bottom singleton to the first row, delete it and let \(b_0<c_1<b_1<\cdots<c_s<b_s\) be the interlacing addable and removable contents of the resulting nonempty parent. Write
+\[
+ F(z)=\frac{\prod_{j=1}^{s-1}(z-b_j)}{\prod_{i=1}^s(z-c_i)}
+       =\sum_{i=1}^s\frac{r_i}{z-c_i}.
+\]
+At each \(c_i\) the numerator and the derivative of the denominator have the same sign, so \(r_i>0\). The nonnegative row \(\sum_i r_iS(\alpha,c_i)\) has coefficient \(f^{\alpha+\square_b}F(b)\) at \(b\), which vanishes at all interior addable contents. The bottom coefficient is negative and the top one positive. Balance makes their magnitudes equal, proving \(I_{\mathrm{bot}}\le I_{\mathrm{top}}\).
+
+Consider now \(\lambda=(5,4,4,4,1)\) at order \(18\). Two rows suffice to see how the split correction can be paid for by ordinary immanants. For a removable pair of contents \(\pm c\), put \(\alpha=\lambda-\square_{-c}\) and \(r_c^2=1-1/(4c^2)\). The one-swap diamond of Section~\ref{sec:families}, whose off-diagonal Young entry is \(r_c\), reads
+\[
+ \frac{S(\alpha,c)+(u^2/r_c^2)S(\alpha',-c)}{f^\lambda}
+       \ge 2u|\Delta_\lambda|,\qquad u>0 .
+\]
+Take its left side at \(c=4,u=1\) as \(R_1\), so \(\alpha=(5,4,4,4)\) and \(r_c^2=63/64\). Take \(R_2\) to be the vertical two-mark row with transposed horizontal data \(\beta=(4^4)\), \(\delta=(4,4,4,2)\), divided by \(14586\). The complete coefficients are
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+ &\lambda &(4^4,1^2)&(4^4,2)&(5^2,4^2)&(6,4^3)\\
+\midrule
+ R_1&1/504&-5/9&3/7&-27/64&35/64\\
+ R_2&-16&7&0&9&0\\
+\bottomrule
+\end{array}
+\]
+Here \(R_1\ge2|\Delta_\lambda|\) and \(R_2\ge0\). Identifying a linear form with its coefficient vector, let \(e_\nu\) be the unit vector at \(\nu\) and put \(y=e_\lambda+\tfrac12R_1+\tfrac5{126}R_2\). The second multiplier is \(5/1837836\) on the unscaled vertical row. The column \((4^4,1^2)\) cancels, giving
+\[
+ 896y=328e_\lambda+192e_{(4^4,2)}
+                    +131e_{(5,5,4,4)}+245e_{(6,4,4,4)} .
+\]
+Since \(I_\lambda+|\Delta_\lambda|\le\sum_\nu y_\nu I_\nu\), moving \(328I_\lambda\) to the left gives
+\[
+ 568I_\lambda+896|\Delta_\lambda|
+   \le 192I_{(4,4,4,4,2)}
+           +131I_{(5,5,4,4)}+245I_{(6,4,4,4)} .
+\]
+The three coefficients on the right sum to \(568\).
+
+In the archive, a row \(R_j\) of split price \(p_j\) satisfies \(R_j\ge p_j|\Delta_\lambda|\). The ordinary marked swaps and bottom moves have price zero. The positive-price rows use the one-slot contractions of Section~\ref{sec:families} and the two-slot contraction \eqref{eq:two-slot-diamond}. For each diagram the archived nonnegative rational multipliers \(t_j\) give
+\[
+ y=e_\lambda+\sum_jt_jR_j,\qquad
+ y_\nu\ge0,\qquad \sum_\nu y_\nu=1,\qquad
+ p_*=\sum_jt_jp_j>1.
+\]
+Table~\ref{tab:split-probability-certificates} gives all twenty certificates. The order-\(18\) entry with hooks \((9,5,3,1)\) uses the two rows displayed above with weights giving the indicated price before removing any self-weight.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{@{}r l r l@{}}
+\toprule
+ Order & Principal hook lengths & Rows & Split price \(p_*\)\\
+\midrule
+ \(16\)&\((7,5,3,1)\)&40&\(400675679393/400000000000\)\\
+\addlinespace
+ \(17\)&\((13,3,1)\)&10&\(101/100\)\\
+       &\((9,7,1)\)&21&\(40400000001/40000000000\)\\
+       &\((9,5,3)\)&4&\(101/100\)\\
+\addlinespace
+ \(18\)&\((15,3)\)&8&\(5029561443/5000000000\)\\
+       &\((13,5)\)&9&\(101/100\)\\
+       &\((11,7)\)&4&\(101/100\)\\
+       &\((9,5,3,1)\)&2&\(101/100\)\\
+\addlinespace
+ \(19\)&\((15,3,1)\)&8&\(101/100\)\\
+       &\((13,5,1)\)&8&\(101/100\)\\
+       &\((11,7,1)\)&10&\(101/100\)\\
+       &\((11,5,3)\)&22&\(101/100\)\\
+       &\((9,7,3)\)&14&\(101/100\)\\
+\addlinespace
+ \(20\)&\((17,3)\)&8&\(101/100\)\\
+       &\((15,5)\)&9&\(101/100\)\\
+       &\((13,7)\)&11&\(101/100\)\\
+       &\((11,9)\)&16&\(13887500001/13750000000\)\\
+       &\((11,5,3,1)\)&8&\(101/100\)\\
+       &\((9,7,3,1)\)&9&\(101/100\)\\
+\addlinespace
+ \(25\)&\((9,7,5,3,1)\)&85&\(87899688921/87500000000\)\\
+\bottomrule
+\end{tabular}
+\caption{Probability-distribution certificates on ordinary diagrams. Each row count is the number of weighted inequalities used for that split shape.}
+\label{tab:split-probability-certificates}
+\end{table}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:small-orders}]
+Every terminal diagram has order at most \(25\). Kunisky's Lean~4 kernel-verified ordinary dominance theorem for \(n\le63\) applies to every such diagram on the full complex Hermitian positive semidefinite cone~\cite{Kunisky2026}. Hence each certificate gives
+\[
+ I_\lambda+p_*|\Delta_\lambda|
+       \le \sum_\nu y_\nu I_\nu\le\per .
+\]
+In particular the \(40\)-row and \(85\)-row certificates cover both constituents of \((4^4)\) and \((5^5)\) at every rank.
+
+Self-conjugate diagrams are counted by partitions into distinct odd principal hooks. At orders \(16,17,18,19,20\) their counts are \(5,5,5,6,7\). The preceding classical certificates, the single-hook cases, and the even double hooks of Section~\ref{sec:families} cover \(4,2,1,1,1\), respectively. The table supplies the remaining \(1,3,4,5,6\) shapes. Together with the classical coverage through order \(15\), this accounts for all split characters through \(A_{20}\). A nonsplit character has matrix function \((I_\rho+I_{\rho'})/2\), so ordinary dominance also covers it. At \(n=1\) the sole character gives the permanent itself.
+\end{proof}
 
 \section{Infinite Families, Gram-Kernel Twirls, Outer-Hook Peeling, and Obstruction}\label{sec:families}
 
@@ -1240,17 +1460,10 @@ For self-conjugate \(\gamma\), choose on the real Young orthogonal basis the ope
 \]
 where the sign compares the row-reading word with row-superstandard order. Transposition of positions makes \((|\gamma|-d(\gamma))/2\) disjoint interchanges. It follows that \(J_\gamma^2=I\), and \(J_\gamma\) is unitary, hence Hermitian. Transposition negates the axial difference and each allowed adjacent swap reverses tableau parity. In the Young matrices these two facts give \(J_\gamma\pi_\gamma(g)=\sgn(g)\pi_\gamma(g)J_\gamma\). We label the split consistently with the two eigenspaces; interchanging labels affects none of the bounds.
 
-For \(Z\in\CC[S_n]\), write \(\tr_\nu Z=\tr(\pi_\nu(Z))\). The Fourier evaluation of the twirl is
-\begin{equation}\label{eq:twirl-fourier}
- \langle\Tcal Z\rangle_A=\frac1{n!}
- \left(\sum_{\nu\vdash n} f^\nu\tr_\nu Z\, I_\nu(A)
-       +\sum_{\gamma=\gamma'\vdash n}
-          f^\gamma\tr_\gamma(J_\gamma Z)\,\Delta_\gamma(A)\right).
-\end{equation}
-Indeed each averaged block is scalar on an irreducible restriction. On a split block its form is \(aI+bJ_\gamma\), with \(a=\tr_\gamma Z/f^\gamma\), \(b=\tr_\gamma(J_\gamma Z)/f^\gamma\) by taking the two traces. Fourier inversion gives the coefficient at \(\sigma\) by tracing the averaged blocks against \(\pi_\nu(\sigma^{-1})\) with weights \(f^\nu/n!\). Since \(\langle\pi(\sigma)\rangle_A=A[\sigma^{-1}]\), inversion in the summation index gives exactly the ordinary and twisted sums in~\eqref{eq:twirl-fourier}. In particular both traces in a split block use its \emph{ordinary} dimension in this formula.
+Writing \(\tr_\nu Z=\tr(\pi_\nu(Z))\), the twirl evaluation is given by~\eqref{eq:twirl-fourier} from Section~\ref{sec:prelim}, where both traces on a split block use its ordinary dimension \(f^\gamma\).
 
 \paragraph{One diagonal contraction.}
-Use \(\alpha,\beta,c\) of Theorem~\ref{thm:families}(b)(i), so \(\alpha=\alpha'\), \(\beta=\alpha-\square_c\), \(c>0\). For a matrix \(X\) on \(V_\alpha\) denote by \(B_\alpha(X)\) its inverse Fourier inclusion into \(\CC[S_m]\), zero on the other blocks:
+Use \(\alpha,\beta,c\) of Theorem~\ref{thm:families}(b), so \(\alpha=\alpha'\), \(\beta=\alpha-\square_c\), \(c>0\). For a matrix \(X\) on \(V_\alpha\) denote by \(B_\alpha(X)\) its inverse Fourier inclusion into \(\CC[S_m]\), zero on the other blocks:
 \[
  B_\alpha(X)=\frac{f^\alpha}{m!}\sum_{\tau\in S_m}
           \tr(\pi_\alpha(\tau^{-1})X)\tau .
@@ -1268,10 +1481,17 @@ The only self-transpose extension is \(\lambda\), with \(b=0\). Its \(\alpha\)-b
 \]
 Both choices of \(\epsilon\) are available. This proves~\eqref{eq:one-contraction}.
 
-For \(\lambda=(d^d)\) there is just one parent, so \(f^\alpha=f^\lambda\). The two extensions of \(\alpha\) other than \(\lambda\) are transposes, with added contents \(d,-d\). By induction dimension their common degree is \((d^2-1)f^\lambda/2\). The cell of content \(1\) in row \(d-1\) at its right end is removable from \(\alpha\). Substitution of \(c=1\) gives~\eqref{eq:squares-bound}. In particular the bound at the three-by-three square is \(2I_{(4,3,2)}-I_{(3,3,2,1)}\).
+For \(\lambda=(d^d)\) there is just one parent, so \(f^\alpha=f^\lambda\). The two extensions of \(\alpha\) other than \(\lambda\) are transposes, with added contents \(d,-d\). By induction dimension their common degree is \((d^2-1)f^\lambda/2\). The cell of content \(1\) in row \(d-1\) at its right end is removable from \(\alpha\). Substitution of \(c=1\) gives~\eqref{eq:one-slot-square}. In particular the bound at the three-by-three square is \(2I_{(4,3,2)}-I_{(3,3,2,1)}\).
 
 \paragraph{A diamond with two parents.}
-Use the notation of Theorem~\ref{thm:families}(b)(ii). Specify \(w\) on the \(\beta\)-branch of \(V_\alpha\) by \(I\), on the \(\beta\)-branch of \(V_{\bar\alpha}\) by \(itJ_\beta\), and by zero on the orthogonal complements and all other Fourier blocks. Here \(t\in\RR\); for a one-cell prefix the displayed tableau definition gives \(J_\beta=I\). Fourier inclusion realizes this prescription in \(\CC[S_m]\). For each extension \(\nu\), tracing \(sww^*\) gives \(f^\beta\) times the sum of the applicable terms
+Suppose that \(\lambda=\lambda'\) has a removable off-diagonal corner pair of contents \(\pm c\) with \(c>0\). Removing both gives a self-conjugate diagram \(\beta=\beta'\), with transposed parents \(\alpha=\beta+\square_c\) and \(\bar\alpha=\beta+\square_{-c}\). We prove that for every \(t\in\RR\), with \(r=\sqrt{1-1/(4c^2)}\),
+\begin{equation}\label{eq:diamond}
+ \frac{1-t^2}{2c}I_\lambda(A)+2|t|r|\Delta_\lambda(A)|
+ \le \sum_{\nu\ne\lambda}\frac{f^\nu}{f^\lambda}
+ \left(\frac{\mathbf{1}_{\alpha\nearrow\nu}}{b_\alpha-c}
+       +\frac{t^2\mathbf{1}_{\bar\alpha\nearrow\nu}}{b_{\bar\alpha}+c}\right)I_\nu(A),
+\end{equation}
+where \(b_\alpha,b_{\bar\alpha}\) denote the contents added to \(\alpha,\bar\alpha\) respectively. Specify \(w\) on the \(\beta\)-branch of \(V_\alpha\) by \(I\), on the \(\beta\)-branch of \(V_{\bar\alpha}\) by \(itJ_\beta\), and by zero on the orthogonal complements and all other Fourier blocks. Here \(t\in\RR\); for a one-cell prefix the displayed tableau definition gives \(J_\beta=I\). Fourier inclusion realizes this prescription in \(\CC[S_m]\). For each extension \(\nu\), tracing \(sww^*\) gives \(f^\beta\) times the sum of the applicable terms
 \[
  \frac{1}{b_\alpha-c},\qquad \frac{t^2}{b_{\bar\alpha}+c}.
 \]
@@ -1304,7 +1524,7 @@ In particular \(D_+,D_-\ge0\) by \(t=0\) and the limit after division by \(t^2\)
                  +\frac5{44}I_{\tau'}-\frac9{44}I_{\pi'} .
 \]
 
-For a different row, evaluate~\eqref{eq:squares-bound} at \(d=4\) on \(A\oplus[1]\). The square restricts only to \(\lambda\), and the split is retained up to label by the parent intertwiner. On the positive side of the ordinary bound, the parent weights of \((5,4,4,3)\) at \(\lambda,\pi,\tau'\) are \(2/15,9/20,5/12\); this follows by dividing the parent dimensions by \((15/2)f^\lambda\). The transposed extension has the transposed parent weights. With multipliers \(5/2,-3/2\) this gives the upper bound
+For a different row, evaluate~\eqref{eq:one-slot-square} at \(d=4\) on \(A\oplus[1]\). The square restricts only to \(\lambda\), and the split is retained up to label by the parent intertwiner. On the positive side of the ordinary bound, the parent weights of \((5,4,4,3)\) at \(\lambda,\pi,\tau'\) are \(2/15,9/20,5/12\); this follows by dividing the parent dimensions by \((15/2)f^\lambda\). The transposed extension has the transposed parent weights. With multipliers \(5/2,-3/2\) this gives the upper bound
 \[
  \frac{2}{15}I_\lambda+\frac98 I_\pi+\frac{25}{24}I_{\tau'}
                       -\frac58 I_\tau-\frac{27}{40}I_{\pi'}.
@@ -1331,7 +1551,7 @@ For the first inequality only \(u<1\) needs proof. In the log determinant series
 \(\log\det A\ge-\sum_{j\ge2}u^j/j=\log(1-u)+u\).
 Exponentiating gives \(\det A\ge(1-u)e^u\ge1-u^2\).
 
-For the second inequality suppose first \(u\le1/3\). The sum of absolute simple directed cycle weights of length \(l\), counted modulo rotation, is at most \(u^l/l\), by the entrywise-modulus trace estimate of Lemma~\ref{lem:floor-extract}. Mark one cycle of length at least three in every collection containing such a cycle and relax distinctness in the other cycles. Their absolute sum is at most
+For the second inequality suppose first \(u\le1/3\). The sum of absolute simple directed cycle weights of length \(l\), counted modulo rotation, is at most \(u^l/l\), by the entrywise-modulus trace estimate of Section~\ref{sec:prelim}. Mark one cycle of length at least three in every collection containing such a cycle and relax distinctness in the other cycles. Their absolute sum is at most
 \[
  \exp\!\left(\sum_{l\ge2}\frac{u^l}{l}\right)
              \sum_{l\ge3}\frac{u^l}{l}
@@ -1405,7 +1625,7 @@ By~\eqref{eq:outer-baseline}, \(P-\det A\le(1+66/7)(P-1)\). Thus~\eqref{eq:outer
 \[
  (1-q)(1+66/7)\le(1-1/s)/2 .
 \]
-Each factor of~\eqref{eq:hook-weight} is the square of \(1-(2b_j+1)/(a+b_j+1)\), a number in \((0,1)\) before squaring. Bounding the product loss by the sum of factor losses gives \(1-q\le2\sum_j(2b_j+1)/k=2M/k\le2/s\). For \(s\ge43\) the stated condition follows from \(42\ge4(1+66/7)\). This proves the criterion \(a+1\ge43M\). The one-cell core gives an even double hook directly, and under this criterion it is in the analytic range \(k\ge7\) already proved. This establishes the peeling assertion of Theorem~\ref{thm:families}(c) for every core satisfying its closure hypothesis.
+Each factor of~\eqref{eq:hook-weight} is the square of \(1-(2b_j+1)/(a+b_j+1)\), a number in \((0,1)\) before squaring. Bounding the product loss by the sum of factor losses gives \(1-q\le2\sum_j(2b_j+1)/k=2M/k\le2/s\). For \(s\ge43\) the stated condition follows from \(42\ge4(1+66/7)\). This proves the criterion \(a+1\ge43M\). The one-cell core gives an even double hook directly, and under this criterion it is in the analytic range \(k\ge7\) already proved. This establishes the peeling assertion of Theorem~\ref{thm:families}(d) for every core satisfying its closure hypothesis.
 
 \subsection{Commutator cancellation and the obstruction to termwise bounds}
 
@@ -1471,26 +1691,33 @@ Finally \(\sum_{\mu\vdash n}(f^\mu)^2I_\mu(A)=n!\) at unit diagonal by the regul
  P\le n2^r<T(r)=\frac{n!/f^2}{r^r\sqrt{nr}}
                     <\frac{2n!}{f^2+2}.
 \]
-Thus any majorant that first takes absolute values of all the exceptional-class summands is already larger than the permanent on these matrices, regardless of subsequent inequalities. This is not a counterexample to dominance: the signed sum is a different quantity. In particular neither the commutator estimate nor the analytic deficit method is subject to this obstruction. This proves Theorem~\ref{thm:families}(d).
+Thus any majorant that first takes absolute values of all the exceptional-class summands is already larger than the permanent on these matrices, regardless of subsequent inequalities. This is not a counterexample to dominance: the signed sum is a different quantity. In particular neither the commutator estimate nor the analytic deficit method is subject to this obstruction. This proves Theorem~\ref{thm:families}(e).
 
 \section{Computational Verification and Reproducibility}\label{sec:verification}
 
-The accompanying repository provides a self-contained Python~3 standard-library verification driver \texttt{verify\_all.py}, six modules under \texttt{scripts/}, and nine exact rational JSON certificate archives under \texttt{data/} (with zero third-party dependencies and zero bare \texttt{assert} statements; every check raises an explicit \texttt{RuntimeError}). The six verification modules cover:
-\begin{enumerate}[label=(\arabic*)]
-\item \texttt{certify\_split\_threshold\_\allowbreak 2\_5120.py}: rational log enclosures, the upper-end numerator estimates, the separate lower-end normalized comparisons at \(L=1\), and the derivative checks for Section~\ref{sec:explicit-sliver}, plus exact complex Gram tests of dilution and localization.
-\item \texttt{verify\_split\_regimes\_\allowbreak and\_entropy.py}: all rational constant checks in Proposition~\ref{prop:regimes}, the masked fourth moment, support estimates, and exact polar-contraction tests.
-\item \texttt{verify\_small\_order\_\allowbreak A8\_A17\_certs.py}: reconstruction of all \(22\) exact rational class-vector decompositions from the nine archives in \texttt{data/}, confirming exact hook-length degree \(f^\lambda=\chi^\lambda(1^n)\), positivity of all weights, absence of non-classical gap atoms, zero forest marginal slack, and exact rational payment~\eqref{eq:finite-payment}.
-\item \texttt{verify\_double\_hooks\_and\_\allowbreak one\_contraction.py}: the double-hook character identity, simplex and Hodge rational comparisons for \(k=7\) and \(k\ge 8\), and exact complex Gram evaluations across all ranks.
-\item \texttt{verify\_diamond\_squares\_\allowbreak and\_peeling.py}: Young-orthogonal tableau traces for the one- and two-path contractions in \(\mathbb Q(i,\sqrt3)\), the square restriction, twisted-trace magnitudes, and outer-hook peeling constants.
-\item \texttt{verify\_commutator\_and\_\allowbreak obstruction.py}: matching expansions, the factorial comparison and propagation for the odd-rank obstruction (\(r\ge 55\)), and \(512\) exact complex Gram tests.
+The driver \nolinkurl{verify_all.py} runs seven standalone modules in \nolinkurl{scripts/}. They use the Python standard library, with integer and rational arithmetic for certificate reconstruction and exact radicals for Young matrix coefficients.
+
+\begin{enumerate}[leftmargin=*]
+\item \nolinkurl{certify_split_threshold_1e11.py} encloses logarithms by rational endpoints and checks the hereditary deletion inequality at \(K=22\). With \(t=2/(1+\sqrt{89})\), the rational comparison gives \(2(1-t)>1686/1043>e^{12/25}\). For the width envelopes in Section~\ref{sec:threshold-1e11}, the proof derives the numerator powers \(v^5,v^7\) in the middle energy bound, \(v^5,v^4\) in the two cross terms, and \(v^2\) in the last energy bound. The module checks the endpoint constants and the comparison of the listed exponents with the denominator exponent \(18\). It also evaluates \(30\) exact complex-rational Gram examples. For the tested pairs \((\lambda,E)\), it forms
+\[
+       g_{\lambda,E}(t)=\per(I+tE)-I_\lambda(I+tE)
+\]
+and certifies \(g'_{\lambda,E}(t)/t\ge0\) on \([0,1]\) by exact Bernstein subdivision, using the polynomial extension at zero.
+
+\item \nolinkurl{verify_two_slot_and_A16_A20_A25.py} reconstructs all \(306\) weighted row occurrences in Table~\ref{tab:split-probability-certificates} from integer row descriptors and weights. It checks rational nonnegativity, total mass one, strict split prices, and the hook census. Independently, it multiplies the four-box Young matrices in exact radical arithmetic and checks the two-slot rows against the Pieri coefficients. Its \(132\) Gaussian-integer Gram tests have nonzero \(\Delta_\lambda\), and \(66\) are singular. The module checks the finite comparisons in the all-orders rank-\(\le d\) argument and the Grassmannian bounds at \(r=4,5,6\). Its signed-tableau regression checks the five reference signs and both signed shuffle multipliers of Section~\ref{sec:two-slot}.
+
+\item \nolinkurl{verify_small_order_A8_A17_certs.py} reconstructs the \(22\) pure-classical certificates from the rational archives in \nolinkurl{data/}. It checks the identities at every conjugacy class, the hook-length degrees, the signs of the weights, the forest marginals, and the payment inequality \eqref{eq:finite-payment}.
+
+\item \nolinkurl{verify_split_regimes_and_entropy.py} checks the single-class support of the twisted character, the entropy estimates, and the polar bounds on exact complex Gram examples.
+
+\item \nolinkurl{verify_double_hooks_and_one_contraction.py} checks the even-double-hook character identities and inequalities, together with the rank-three and rank-four comparisons for \((3^3)\).
+
+\item \nolinkurl{verify_diamond_squares_and_peeling.py} checks the one-swap diamond, the one-slot square contraction, and the estimates for peeling an outer hook under \(a+1\ge43M\).
+
+\item \nolinkurl{verify_commutator_and_obstruction.py} checks the matching expansion of the commutator majorant, the factorial estimate and its propagation for odd \(r\ge55\), and \(512\) exact complex Gram tests.
 \end{enumerate}
 
-Executing the master driver in both isolated and optimized modes,
-\begin{verbatim}
-python3 -I -B verify_all.py
-python3 -O verify_all.py
-\end{verbatim}
-checks by AST inspection that all seven Python files contain zero \texttt{ast.Assert} nodes and completes with exit status zero and byte-identical output in under one minute.
+The driver parses the abstract syntax trees of all eight Python files and verifies that they contain zero \texttt{ast.Assert} nodes. The complete suite succeeds both in isolated mode with bytecode writing disabled (\texttt{-I -B}) and in optimized mode (\texttt{-O}), with byte-identical output.
 
 \section*{Author Contributions and Use of AI}
 
@@ -1570,8 +1797,8 @@ in \emph{The Physics and Mathematics of Elliott Lieb}, vol.~2, EMS Press, Berlin
 
 \bibitem{WuPeng2026SeventeenMillion}
 P.~Wu and Q.~Peng,
-\emph{Permanental Dominance for Ordinary Immanants Beyond Order \(16{,}810{,}000\), Linear-Rank Regimes, and All-Order Split Hooks},
-December~11, 2026,
+\emph{Permanental Dominance for Ordinary Immanants of Order at Least \(16{,}810{,}000\), Linear-Rank Bounds, and Split Hooks},
+December~11, 2026,\\
 \href{https://doi.org/10.5281/zenodo.25072168}{doi:10.5281/zenodo.25072168}.
 
 \end{thebibliography}

@@ -1,11 +1,13 @@
 {
   "title": "Explicit Finite-Order Reduction of Lieb's Permanental Dominance Conjecture for All Alternating-Group Characters",
+  "version": "2.0.0",
+  "publication_date": "2026-12-11",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-11",
-  "version": "1.1.0",
+  "publisher": "Zenodo",
+  "access_right": "open",
+  "license": "MIT",
   "language": "eng",
-  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -16,20 +18,20 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "We establish the first explicit finite-order reduction of Lieb's permanental dominance conjecture for all irreducible complex characters of the alternating group A_n on arbitrary complex Hermitian positive semidefinite matrices (singular or nonsingular, with no determinant or rank assumption). First, we prove unconditional permanental dominance for every irreducible character of A_n at every order n >= N_split = 2^5120 (approximately 1.07 x 10^1541), combining dual selective scaling, masked complex Wishart moments, first-column extraction, an explicit Gaussian relative-entropy permanent dilution estimate valid on singular matrices, a complex determinant sieve, zero-log(n) Weyl-multiplicity control, and a tightened Chebyshev-Lobatto Lagrange-Markov polynomial-norm inversion on the Thoma simplex. Second, we establish complete small-order alternating dominance for all 1 <= n <= 15 via 22 exact rational classical decompositions covering all 17 non-hook split shapes for 8 <= n <= 15 (plus (5,1^4)+-), together with 4/5 of the split shapes of A_16 (leaving only the 4x4 square) and 2/5 of A_17, unconditionally reducing Lieb's conjecture for A_n to the explicit finite window 16 <= n < 2^5120. Third, we prove all-orders dominance for all even double hooks (k,2,1^{k-2})+- (k >= 2), exact Gram-kernel diagonal one-contraction and Young-lattice diamond split inequalities (including Y+-((d^d)) <= ((d+1)/2) I_{nu_+} - ((d-1)/2) I_{nu_-} on all squares), universal outer-hook peeling (a+1 >= 43M for any closed inner core of size M), a pair-commutator cancellation majorant, and an explicit rank-(r+1) connected singular Gram obstruction for every odd r >= 55 ruling out all termwise-modulus majorants on the exceptional split class.",
+  "description": "We establish a universal singular-safe ordinary permanental deficit for all correlation matrices of order at least 16,810,000, showing that per(A) - I_lambda(A) >= per(A) ||A - I||_F^2 / (8 n^7) for every nontrivial partition lambda != (n) without any determinant or rank hypothesis. Combining this deficit with a self-conjugate spectral polar bound, backward Haar-frame Gaussian-Jensen integration, and coordinatewise determinant thinning proves Lieb's permanental dominance conjecture for every irreducible complex character of the alternating group A_n at all orders n >= 10^11 on the full complex Hermitian positive semidefinite cone, reducing the explicit finite-order threshold from 2^5120 to 10^11. At small orders, an unsymmetrized two-slot Gram-kernel contraction yields a general two-slot diamond inequality on the Young lattice, an explicit bound for every square diagram (d^d) with d >= 3, and twenty compact exact rational probability-distribution certificates that close every remaining irreducible character through A_20 as well as both split constituents of the 5x5 square (5^5) at A_25. Together with complete pure-classical closures through A_15, the remaining open orders for all alternating-group characters are narrowed to the explicit finite interval 21 <= n < 10^11. We also prove all-orders dominance for (d^d)^+- at Gram rank at most d (and through rank 6 for (4^4)^+-), for even double hooks at all orders, and after sufficiently long outer-hook additions (a + 1 >= 43 M) to any closed inner core, alongside a commutator cancellation majorant and a singular Gram-matrix obstruction to termwise-modulus bounds for odd hook rank r >= 55.",
   "keywords": [
     "Lieb's permanental dominance conjecture",
-    "alternating group",
+    "alternating group characters",
     "immanants",
-    "split characters",
+    "generalized matrix functions",
     "positive semidefinite matrices",
-    "Thoma simplex",
-    "permanent dilution"
+    "Bargmann-Fock space",
+    "Young lattice"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/lieb-alternating-group-explicit-finiteness/releases/tag/v1.1.0",
-      "relation": "issupplementto",
+      "identifier": "https://github.com/zxcipo753/lieb-alternating-group-explicit-finiteness/tree/v2.0.0",
+      "relation": "isSupplementTo",
       "scheme": "url"
     }
   ]
